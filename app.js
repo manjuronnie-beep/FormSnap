@@ -74,9 +74,16 @@ function getSteps(x) {
 }
 
 async function init() {
-  try { const r = await fetch(DB); list = await r.json(); draw(); }
-  catch (e) { document.getElementById("grd").textContent = "Load Error"; }
+  try {
+    const r = await fetch(DB);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    list = await r.json();
+    draw();
+  } catch (e) {
+    document.getElementById("grd").textContent = "Error: " + e.message;
+  }
 }
+
 
 function matchCat(c, x) { return c.fn((x.bodyPart || x.category || "").toLowerCase(), (x.target || "").toLowerCase(), (x.name || "").toLowerCase()); }
 
