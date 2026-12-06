@@ -5,19 +5,33 @@ let list = new Array(), shown = new Array(), curCat = null, curE = "all", tab = 
 let favs = new Set(getArr("fs_favs"));
 
 const CATS = [
-  { id: "chest", name: "Chest", ico: "🛡️", fn: (m) => m === "chest" },
-  { id: "back", name: "Back", ico: "🦅", fn: (m) => m === "back" },
-  { id: "shoulders", name: "Shoulders", ico: "🏔️", fn: (m) => m === "shoulders" },
-  { id: "upper arms", name: "Arms", ico: "💪", fn: (m) => m === "upper arms" },
-  { id: "upper legs", name: "Legs", ico: "🦵", fn: (m) => m === "upper legs" || m === "lower legs" },
-  { id: "waist", name: "Core & Abs", ico: "⚡", fn: (m) => m === "waist" },
-  { id: "push", name: "Push Day", ico: "⬆️", fn: (m, t) => m === "chest" || m === "shoulders" || t.includes("tricep") },
-  { id: "pull", name: "Pull Day", ico: "⬇️", fn: (m, t) => m === "back" || t.includes("bicep") }
+  { id: "chest", name: "Chest", ico: "🛡️", fn: (m, t) => m === "chest" || t.includes("pectoral") },
+  { id: "back", name: "Back", ico: "🦅", fn: (m, t) => m === "back" || t.includes("lat") || t.includes("trap") || t.includes("spine") || t.includes("upper back") },
+  { id: "shoulders", name: "Shoulders", ico: "🏔️", fn: (m, t) => m === "shoulders" || t.includes("delt") },
+  { id: "upper arms", name: "Arms", ico: "💪", fn: (m, t) => m === "upper arms" || m === "arms" || t.includes("bicep") || t.includes("tricep") || t.includes("forearm") },
+  { id: "upper legs", name: "Legs", ico: "🦵", fn: (m, t) => m.includes("leg") || t.includes("quad") || t.includes("hamstring") || t.includes("glute") || t.includes("calv") },
+  { id: "waist", name: "Core & Abs", ico: "⚡", fn: (m, t) => m === "waist" || m === "core" || t.includes("abs") },
+  { id: "push", name: "Push Day", ico: "⬆️", fn: (m, t) => m === "chest" || m === "shoulders" || t.includes("pectoral") || t.includes("delt") || t.includes("tricep") },
+  { id: "pull", name: "Pull Day", ico: "⬇️", fn: (m, t) => m === "back" || t.includes("lat") || t.includes("trap") || t.includes("bicep") }
 ];
 
 function med(x) {
   const p = x.gif_url || x.gifUrl || x.image;
   return !p ? "" : p.startsWith("http") ? p : BASE + p.replace(/^\//, "");
+}
+
+function getSteps(x) {
+  const raw = x.instructions || x.steps || x.description || x.guide;
+  if (Array.isArray(raw) && raw.length) return raw;
+  if (typeof raw === "string" && raw.trim()) {
+    return raw.split(/\.\s+|\n+/).map(s => s.replace(/\.$/, "").trim()).filter(Boolean);
+  }
+  const sec = Array.isArray(x.secondaryMuscles) && x.secondaryMuscles.length ? x.secondaryMuscles.join(", ") : "core stabilizers";
+  return [
+    `Set up with ${x.equipment || "controlled posture"} and brace your core before starting.`,
+    `Drive the movement through your ${x.target || "target muscle"} with a full, controlled range of motion.`,
+    `Pause briefly at peak contraction, then lower slowly while engaging ${sec}.`
+  ];
 }
 
 async function init() {
@@ -39,7 +53,7 @@ function draw() {
     sbar.classList.remove("on");
     grd.className = "cgrid";
     grd.innerHTML = CATS.map(c => {
-      const cnt = list.filter(x => c.fn((x.bodyPart || "").toLowerCase(), (x.target || "").toLowerCase())).length;
+      const cnt = list.filter(x => c.fn((x.bodyPart || x.category || "").toLowerCase(), (x.target || "").toLowerCase())).length;
       return `<div class="ccard" data-cat="${c.id}">
         <div class="cico">${c.ico}</div>
         <div><div class="cname">${c.name}</div><div class="ccnt">${cnt} exercises</div></div>
@@ -83,8 +97,7 @@ function opn(i) {
   const g = document.getElementById("mg");
   g.src = "";
   setTimeout(() => { g.src = med(x) + "?t=" + Date.now(); }, 20);
-  const inst = Array.isArray(x.instructions) ? x.instructions : new Array();
-  document.getElementById("mc").innerHTML = inst.slice(0, 3).map(t => `<li>${t}</li>`).join("");
+  document.getElementById("mc").innerHTML = getSteps(x).slice(0, 4).map(t => `<li>${t}.</li>`).join("");
   lg();
   document.getElementById("mod").classList.add("on");
 }
