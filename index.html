@@ -2,86 +2,211 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#07090e">
+<meta name="viewport"
+  content="width=device-width,initial-scale=1">
 <title>FormSnap</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link href="https://googleapis.com" rel="stylesheet">
 <style>
 :root{
-  --bg:#07090e;--card:linear-gradient(145deg,#131824,#0d111a);
-  --acc:#10b981;--glow:rgba(16,185,129,.22);--txt:#f8fafc;--mut:#7c889b;--line:rgba(255,255,255,.07)
+  --bg:#07090e;--card:#121722;--acc:#10b981;
+  --txt:#f8fafc;--mut:#7c889b;
+  --line:rgba(255,255,255,.08)
 }
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(circle at 50% -10%,#13222b 0%,#07090e 55%);color:var(--txt);padding-bottom:92px;min-height:100vh}
-header{position:sticky;top:0;z-index:10;background:rgba(7,9,14,.85);backdrop-filter:blur(16px);padding:14px 16px;border-bottom:1px solid var(--line)}
-.top{display:flex;gap:10px;align-items:center}
-h1{font-size:1.15rem;font-weight:800;letter-spacing:-.3px;white-space:nowrap}
-h1 span{background:linear-gradient(135deg,#34d399,#059669);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-input{width:100%;padding:9px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font-size:.85rem;outline:none}
-input:focus{border-color:var(--acc);background:rgba(16,185,129,.06)}
-.gbtn{background:rgba(255,255,255,.05);color:var(--mut);border:1px solid var(--line);padding:9px 12px;border-radius:14px;font-size:.78rem;font-weight:600;white-space:nowrap}
-.gbtn.on{border-color:var(--acc);color:var(--acc);background:var(--glow)}
-.subbar{display:none;align-items:center;justify-content:space-between;padding-top:12px}
+*{
+  box-sizing:border-box;margin:0;padding:0;
+  font-family:system-ui,sans-serif
+}
+body{
+  background:var(--bg);color:var(--txt);
+  padding-bottom:88px
+}
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(7,9,14,.92);
+  padding:12px 14px;
+  border-bottom:1px solid var(--line)
+}
+.top{display:flex;gap:8px;align-items:center}
+h1{font-size:1.1rem;font-weight:800}
+h1 span{color:var(--acc)}
+input{
+  width:100%;padding:8px 12px;
+  border-radius:12px;color:#fff;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.05)
+}
+  .gbtn{
+  background:rgba(255,255,255,.05);
+  color:var(--mut);padding:8px 11px;
+  border:1px solid var(--line);
+  border-radius:12px;font-size:.78rem
+}
+.gbtn.on{border-color:var(--acc);color:var(--acc)}
+.subbar{
+  display:none;align-items:center;
+  justify-content:space-between;padding-top:10px
+}
 .subbar.on{display:flex}
-.back{background:rgba(16,185,129,.14);color:#34d399;border:1px solid rgba(16,185,129,.3);padding:6px 13px;border-radius:99px;font-size:.78rem;font-weight:700}
-.pills{display:none;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
-.pills.open{display:flex}.pills::-webkit-scrollbar{display:none}
-.epill{background:rgba(255,255,255,.03);color:var(--mut);border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-size:.76rem;font-weight:600;white-space:nowrap}
-.epill.on{background:linear-gradient(135deg,#10b981,#059669);color:#031b11;font-weight:800;border-color:transparent}
-
-/* Sectioned Anatomy Hub */
-.hub{padding:14px 16px;display:flex;flex-direction:column;gap:20px}
-.sec-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.sec-hd h2{font-size:.78rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#34d399}
-.sec-hd::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(52,211,153,.3),transparent)}
-.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.ccard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;min-height:138px;position:relative;overflow:hidden;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .16s}
-.ccard:active{transform:scale(.96);border-color:rgba(16,185,129,.45)}
-.cico{width:42px;height:42px;border-radius:13px;background:radial-gradient(circle at 30% 30%,rgba(16,185,129,.22),rgba(16,185,129,.05));border:1px solid rgba(52,211,153,.28);display:grid;place-items:center;margin-bottom:12px;box-shadow:0 0 16px rgba(16,185,129,.12)}
-.cico svg{width:24px;height:24px;stroke:#34d399;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.cname{font-size:.96rem;font-weight:800;letter-spacing:-.2px;line-height:1.2}
-.csub{font-size:.68rem;color:var(--mut);margin-top:3px;line-height:1.25}
-.ccnt{font-size:.68rem;color:#34d399;margin-top:6px;font-weight:700}
-
-/* Exercise List Cards */
-.feed{display:flex;flex-direction:column;gap:12px;padding:16px}
-.card{background:var(--card);border-radius:22px;border:1px solid var(--line);display:flex;align-items:center;padding:10px 14px 10px 10px;gap:14px;position:relative;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .16s}
-.card:active{transform:scale(.975);border-color:rgba(16,185,129,.4)}
-.iw{background:radial-gradient(circle,#171e2c 0%,#0a0d14 100%);border-radius:16px;width:90px;height:90px;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:5px}
-.iw img,.gb img{width:100%;height:100%;object-fit:contain;filter:invert(.92) hue-rotate(155deg) saturate(1.85) contrast(1.12);mix-blend-mode:lighten}
-.cb{flex:1;min-width:0;padding-right:28px}
-.ct{font-size:.94rem;font-weight:700;text-transform:capitalize;line-height:1.3;margin-bottom:6px}
-.tg{display:inline-block;font-size:.66rem;color:#34d399;background:rgba(16,185,129,.12);padding:3px 8px;border-radius:6px;text-transform:uppercase;font-weight:700;letter-spacing:.5px}
-.sub{font-size:.74rem;color:var(--mut);text-transform:capitalize;margin-top:5px}
-.fav{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.04);color:var(--mut);border:1px solid var(--line);width:30px;height:30px;border-radius:50%;font-size:.95rem;display:grid;place-items:center}
-.fav.on{color:#fbbf24;border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.1)}
-
-nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:min(300px,84%);background:rgba(17,22,33,.86);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);border-radius:99px;display:flex;justify-content:space-around;padding:7px;z-index:15;box-shadow:0 12px 32px rgba(0,0,0,.6)}
-.nb{background:none;border:0;color:var(--mut);font-size:.76rem;font-weight:700;flex:1;padding:8px 0;border-radius:99px;transition:.2s}
-.nb.on{background:rgba(16,185,129,.16);color:#34d399}
-.mod{display:none;position:fixed;inset:0;z-index:30;background:rgba(3,5,8,.85);backdrop-filter:blur(6px);align-items:flex-end}
+.back{
+  background:rgba(16,185,129,.15);color:#34d399;
+  border:1px solid rgba(16,185,129,.3);
+  padding:5px 12px;border-radius:99px;
+  font-size:.78rem;font-weight:700
+}
+.pills{
+  display:none;gap:7px;overflow-x:auto;
+  padding-top:9px;scrollbar-width:none
+}
+.pills.open{display:flex}
+.epill{
+  background:rgba(255,255,255,.04);
+  color:var(--mut);padding:5px 12px;
+  border:1px solid var(--line);
+  border-radius:99px;font-size:.75rem;
+  white-space:nowrap
+}
+.epill.on{background:var(--acc);color:#031b11}
+.hub{
+  padding:14px;display:flex;
+  flex-direction:column;gap:18px
+}
+.sec-hd{
+  display:flex;align-items:center;
+  gap:8px;margin-bottom:9px
+}
+.sec-hd h2{
+  font-size:.76rem;letter-spacing:1.2px;
+  text-transform:uppercase;color:#34d399
+}
+.cgrid{
+  display:grid;gap:10px;
+  grid-template-columns:1fr 1fr
+}
+.ccard{
+  background:var(--card);border-radius:18px;
+  border:1px solid var(--line);padding:13px;
+  display:flex;flex-direction:column;
+  justify-content:space-between;min-height:130px
+}
+  .cico{
+  width:40px;height:40px;border-radius:12px;
+  background:rgba(16,185,129,.14);
+  border:1px solid rgba(52,211,153,.3);
+  display:grid;place-items:center;
+  margin-bottom:10px
+}
+.cico svg{
+  width:22px;height:22px;stroke:#34d399;
+  fill:none;stroke-width:1.8
+}
+.cname{font-size:.92rem;font-weight:800}
+.csub{font-size:.68rem;color:var(--mut)}
+.ccnt{font-size:.68rem;color:#34d399;margin-top:4px}
+.feed{
+  display:flex;flex-direction:column;
+  gap:10px;padding:14px
+}
+.card{
+  background:var(--card);border-radius:18px;
+  border:1px solid var(--line);padding:10px;
+  display:flex;align-items:center;gap:12px;
+  position:relative
+}
+.iw{
+  background:#0a0d14;border-radius:14px;
+  width:84px;height:84px;flex-shrink:0;
+  padding:4px
+}
+.iw img,.gb img{
+  width:100%;height:100%;object-fit:contain;
+  filter:invert(.92) hue-rotate(155deg)
+    saturate(1.8);mix-blend-mode:lighten
+}
+.cb{flex:1;min-width:0;padding-right:26px}
+.ct{
+  font-size:.9rem;font-weight:700;
+  text-transform:capitalize
+}
+.tg{
+  display:inline-block;font-size:.64rem;
+  color:#34d399;margin-top:4px;
+  background:rgba(16,185,129,.12);
+  padding:2px 7px;border-radius:5px;
+  text-transform:uppercase
+}
+.sub{font-size:.72rem;color:var(--mut);margin-top:4px}
+  .fav{
+  position:absolute;top:10px;right:10px;
+  background:none;color:var(--mut);
+  border:0;font-size:1.1rem
+}
+.fav.on{color:#fbbf24}
+nav{
+  position:fixed;bottom:14px;left:50%;
+  transform:translateX(-50%);width:260px;
+  background:rgba(17,22,33,.92);
+  border:1px solid var(--line);
+  border-radius:99px;display:flex;padding:6px
+}
+.nb{
+  background:none;border:0;color:var(--mut);
+  font-size:.76rem;font-weight:700;
+  flex:1;padding:7px 0;border-radius:99px
+}
+.nb.on{background:rgba(16,185,129,.18);color:#34d399}
+.mod{
+  display:none;position:fixed;inset:0;z-index:30;
+  background:rgba(0,0,0,.86);align-items:flex-end
+}
 .mod.on{display:flex}
-.sh{background:linear-gradient(180deg,#151b28 0%,#0b0e16 100%);width:100%;max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:14px 18px 24px;border-top:1px solid rgba(255,255,255,.12)}
-.grip{width:38px;height:4px;background:rgba(255,255,255,.18);border-radius:99px;margin:0 auto 14px}
-.st{display:flex;justify-content:space-between;align-items:start;margin-bottom:14px}
-.cls{background:rgba(255,255,255,.08);color:#fff;border:0;width:32px;height:32px;border-radius:50%;font-size:.9rem}
-.gb{background:radial-gradient(circle,#1b2638 0%,#090c12 100%);border-radius:20px;text-align:center;margin-bottom:14px;padding:12px;height:230px;border:1px solid rgba(52,211,153,.3)}
-ul{margin-left:18px;font-size:.85rem;line-height:1.55;color:#cbd5e1;margin-bottom:16px}
-.box{background:rgba(255,255,255,.03);padding:13px;border-radius:16px;border:1px solid var(--line);margin-bottom:10px}
-.row{display:flex;gap:8px;margin-top:8px;align-items:center}
-.btn{background:linear-gradient(135deg,#10b981,#059669);color:#031b11;border:0;padding:10px 18px;border-radius:12px;font-weight:800}
-.tb{background:rgba(255,255,255,.05);color:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:10px;font-size:.78rem;font-weight:700}
-#td{font-family:'JetBrains Mono',monospace;font-size:1.15rem;font-weight:600;color:#34d399;margin-left:auto}
-#hi{margin-top:8px;font-size:.76rem;color:var(--mut)}
+.sh{
+  background:#121722;width:100%;max-height:92vh;
+  overflow-y:auto;border-radius:24px 24px 0 0;
+  padding:16px
+}
+.st{
+  display:flex;justify-content:space-between;
+  margin-bottom:12px
+}
+.cls{
+  background:rgba(255,255,255,.1);color:#fff;
+  border:0;width:30px;height:30px;border-radius:50%
+}
+.gb{
+  background:#090c12;border-radius:16px;
+  height:210px;padding:10px;margin-bottom:12px
+}
+ul{margin-left:16px;font-size:.84rem;margin-bottom:12px}
+.box{
+  background:rgba(255,255,255,.04);padding:10px;
+  border-radius:12px;margin-bottom:8px
+}
+.row{display:flex;gap:6px;margin-top:6px;align-items:center}
+.btn{
+  background:var(--acc);color:#031b11;border:0;
+  padding:9px 14px;border-radius:10px;font-weight:800
+}
+.tb{
+  background:rgba(255,255,255,.06);color:#fff;
+  border:0;padding:7px 10px;border-radius:8px
+}
+#td{font-size:1.1rem;color:#34d399;margin-left:auto}
+#hi{margin-top:6px;font-size:.75rem;color:var(--mut)}
 </style>
 </head>
 <body>
 <header>
-  <div class="top"><h1>FORM<span>SNAP</span></h1><input id="q" placeholder="Search all lifts..."><button class="gbtn" id="gtog">Gear ▾</button></div>
-  <div class="subbar" id="sbar"><button class="back" id="bbtn">← Muscles</button><span id="ctitle" style="font-size:.85rem;font-weight:800;color:#34d399"></span></div>
+  <div class="top">
+    <h1>FORM<span>SNAP</span></h1>
+    <input id="q" placeholder="Search lifts...">
+    <button class="gbtn" id="gtog">Gear ▾</button>
+  </div>
+  <div class="subbar" id="sbar">
+    <button class="back" id="bbtn">← Muscles</button>
+    <span id="ctitle" style="font-size:.82rem;
+      font-weight:800;color:#34d399"></span>
+  </div>
   <div class="pills" id="epls">
-    <button class="epill on" data-e="all">All Gear</button>
+    <button class="epill on" data-e="all">All</button>
     <button class="epill" data-e="barbell">Barbell</button>
     <button class="epill" data-e="dumbbell">Dumbbell</button>
     <button class="epill" data-e="cable">Cable</button>
@@ -89,18 +214,366 @@ ul{margin-left:18px;font-size:.85rem;line-height:1.55;color:#cbd5e1;margin-botto
     <button class="epill" data-e="body weight">Bodyweight</button>
   </div>
 </header>
-<main id="grd"><div style="text-align:center;color:#7c889b;padding:40px">Loading exercises...</div></main>
-<nav><button class="nb on" data-tab="hub">Muscles</button><button class="nb" data-tab="fav">★ Saved</button></nav>
+<main id="grd">
+  <div style="text-align:center;color:#7c889b;padding:40px">
+    Loading exercises...
+  </div>
+</main>
+<nav>
+  <button class="nb on" data-tab="hub">Muscles</button>
+  <button class="nb" data-tab="fav">★ Saved</button>
+</nav>
 <div class="mod" id="mod">
   <div class="sh">
-    <div class="grip"></div>
-    <div class="st"><div><h2 id="mt" style="font-size:1.1rem;font-weight:800;text-transform:capitalize;margin-bottom:4px"></h2><div id="ms" class="tg"></div></div><button class="cls" id="xbtn">✕</button></div>
+    <div class="st">
+      <div>
+        <h2 id="mt" style="font-size:1rem;
+          text-transform:capitalize"></h2>
+        <div id="ms" class="tg"></div>
+      </div>
+      <button class="cls" id="xbtn">✕</button>
+    </div>
     <div class="gb"><img id="mg" src=""></div>
     <ul id="mc"></ul>
-    <div class="box"><div style="font-size:.78rem;font-weight:700;color:#94a3b8">REST TIMER</div><div class="row" id="trow"><button class="tb" data-s="45">45s</button><button class="tb" data-s="60">60s</button><button class="tb" data-s="90">90s</button><button class="tb" data-s="0">Stop</button><span id="td">00:00</span></div></div>
-    <div class="box"><div style="font-size:.78rem;font-weight:700;color:#94a3b8">SET LOG & EST. 1RM</div><div class="row"><input type="number" id="w" placeholder="kg"><input type="number" id="r" placeholder="Reps"><button class="btn" id="sbtn">Log</button></div><div id="hi"></div></div>
+    <div class="box">
+      <div style="font-size:.75rem;color:#94a3b8">
+        REST TIMER</div>
+      <div class="row" id="trow">
+        <button class="tb" data-s="45">45s</button>
+        <button class="tb" data-s="60">60s</button>
+        <button class="tb" data-s="90">90s</button>
+        <button class="tb" data-s="0">Stop</button>
+        <span id="td">00:00</span>
+      </div>
+    </div>
+    <div class="box">
+      <div style="font-size:.75rem;color:#94a3b8">
+        SET LOG & 1RM</div>
+      <div class="row">
+        <input type="number" id="w" placeholder="kg">
+        <input type="number" id="r" placeholder="Reps">
+        <button class="btn" id="sbtn">Log</button>
+      </div>
+      <div id="hi"></div>
+    </div>
   </div>
 </div>
-<script src="app.js?v=5"></script>
+<script>
+const B1="aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQ=";
+const B2="LmNvbS9oYXNhbmV5bGRybS9leGVyY2lzZXMt";
+const B3="ZGF0YXNldC9tYWluLw==";
+const BASE=atob(B1+B2+B3);
+const DB=BASE+"data/exercises.json";
+const getArr=k=>JSON.parse(
+  localStorage.getItem(k)||"null")||new Array();
+let list=new Array(),shown=new Array();
+let curCat=null,curE="all",tab="hub";
+let eid=null,rt=null;
+let favs=new Set(getArr("fs_favs"));
+const SVG={
+  c:'<svg viewBox="0 0 24 24"><path d="M4 7c3-2 6-2 8 0 2-2 5-2 8 0l-1 8c-3 2-5 2-7 0-2 2-4 2-7 0z"/></svg>',
+  b:'<svg viewBox="0 0 24 24"><path d="M5 5l7 4 7-4-2 11-5 4-5-4z"/></svg>',
+  t:'<svg viewBox="0 0 24 24"><path d="M9 4h6l5 6-8 4-8-4z"/></svg>',
+  d:'<svg viewBox="0 0 24 24"><path d="M7 6a5 5 0 0 0-3 6l2 5 4-4zm10 0a5 5 0 0 1 3 6l-2 5-4-4z"/></svg>',
+  a:'<svg viewBox="0 0 24 24"><path d="M6 15c0-4 3-7 7-7 2 0 4 1 5 3l-3 3c-2-1-4 0-4 2v3H6z"/></svg>',
+  l:'<svg viewBox="0 0 24 24"><path d="M7 3h4l1 9-1 9H8zm6 0h4l1 9-1 9h-3z"/></svg>',
+  k:'<svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="3"/></svg>'
+};
+const isC=(m,t)=>m==="chest"||t.includes("pectoral");
+const isB=(m,t)=>m==="back"||t.includes("lat")
+  ||t.includes("spine")||t.includes("upper back");
+const isS=(m,t)=>m==="shoulders"||t.includes("delt");
+const isA=(m,t)=>m==="waist"||m==="core"
+  ||t.includes("abs");
+  const GROUPS=new Array(
+  {title:"Chest",items:new Array(
+    {id:"c-up",name:"Upper Chest",
+     sub:"Clavicular",ico:SVG.c,
+     fn:(m,t,n)=>isC(m,t)&&n.includes("incline")},
+    {id:"c-mid",name:"Middle Chest",
+     sub:"Sternal",ico:SVG.c,
+     fn:(m,t,n)=>isC(m,t)&&!n.includes("incline")
+       &&!n.includes("decline")&&!n.includes("dip")},
+    {id:"c-low",name:"Lower Chest",
+     sub:"Costal",ico:SVG.c,
+     fn:(m,t,n)=>isC(m,t)
+       &&(n.includes("decline")||n.includes("dip"))}
+  )},
+  {title:"Back",items:new Array(
+    {id:"b-up",name:"Upper Back",
+     sub:"Rhomboids / Teres",ico:SVG.b,
+     fn:(m,t,n)=>isB(m,t)&&(n.includes("row")
+       ||n.includes("rear")||n.includes("reverse"))},
+    {id:"b-lat",name:"Mid / Lats",
+     sub:"Latissimus Dorsi",ico:SVG.b,
+     fn:(m,t,n)=>t.includes("lat")||(isB(m,t)
+       &&(n.includes("pulldown")||n.includes("pull-up")))},
+    {id:"b-low",name:"Lower Back",
+     sub:"Erector Spinae",ico:SVG.b,
+     fn:(m,t,n)=>t.includes("spine")||(isB(m,t)
+       &&(n.includes("hyperextension")||n.includes("deadlift")))}
+  )},
+  {title:"Traps",items:new Array(
+    {id:"t-up",name:"Upper Traps",sub:"Elevation",ico:SVG.t,
+     fn:(m,t,n)=>t.includes("trap")&&!n.includes("rear")},
+    {id:"t-mid",name:"Middle Traps",sub:"Retraction",ico:SVG.t,
+     fn:(m,t,n)=>(t.includes("trap")||isB(m,t))
+       &&(n.includes("shrug")||n.includes("face pull"))},
+    {id:"t-low",name:"Lower Traps",sub:"Depression",ico:SVG.t,
+     fn:(m,t,n)=>(t.includes("trap")||isB(m,t))
+       &&(n.includes("y-")||n.includes("raise"))}
+  )},
+  {title:"Shoulders",items:new Array(
+    {id:"s-ant",name:"Front Delts",sub:"Anterior",ico:SVG.d,
+     fn:(m,t,n)=>isS(m,t)&&(n.includes("front")
+       ||n.includes("press")||n.includes("arnold"))},
+    {id:"s-lat",name:"Side Delts",sub:"Lateral",ico:SVG.d,
+     fn:(m,t,n)=>isS(m,t)&&(n.includes("lateral")
+       ||n.includes("side")||n.includes("upright"))},
+    {id:"s-post",name:"Rear Delts",sub:"Posterior",ico:SVG.d,
+     fn:(m,t,n)=>isS(m,t)&&(n.includes("rear")
+       ||n.includes("reverse")||n.includes("bent"))}
+  )},
+      {title:"Arms",items:new Array(
+    {id:"a-bi",name:"Biceps",
+     sub:"Long, Short, Brachialis",ico:SVG.a,
+     fn:(m,t)=>t.includes("bicep")},
+    {id:"a-tri",name:"Triceps",
+     sub:"Long, Lateral, Medial",ico:SVG.a,
+     fn:(m,t)=>t.includes("tricep")},
+    {id:"a-fore",name:"Forearms",
+     sub:"Flexors & Extensors",ico:SVG.a,
+     fn:(m,t)=>t.includes("forearm")||m==="lower arms"}
+  )},
+  {title:"Legs & Glutes",items:new Array(
+    {id:"l-quad",name:"Quads",
+     sub:"4 Muscles",ico:SVG.l,
+     fn:(m,t)=>t.includes("quad")},
+    {id:"l-ham",name:"Hamstrings",
+     sub:"3 Muscles",ico:SVG.l,
+     fn:(m,t)=>t.includes("hamstring")},
+    {id:"l-glut",name:"Glutes",
+     sub:"Max, Med, Min",ico:SVG.l,
+     fn:(m,t)=>t.includes("glute")},
+    {id:"l-calv",name:"Calves",
+     sub:"Gastroc & Soleus",ico:SVG.l,
+     fn:(m,t)=>t.includes("calv")}
+  )},
+  {title:"Core",items:new Array(
+    {id:"k-rect",name:"Rectus Abdominis",
+     sub:"Upper & Lower Abs",ico:SVG.k,
+     fn:(m,t,n)=>isA(m,t)&&!n.includes("twist")
+       &&!n.includes("side")&&!n.includes("oblique")},
+    {id:"k-obl",name:"Obliques",
+     sub:"Internal & External",ico:SVG.k,
+     fn:(m,t,n)=>isA(m,t)&&(n.includes("twist")
+       ||n.includes("side")||n.includes("oblique"))},
+    {id:"k-tva",name:"Transverse Abs",
+     sub:"Deep Core",ico:SVG.k,
+     fn:(m,t,n)=>isA(m,t)&&(n.includes("plank")
+       ||n.includes("dead bug")||n.includes("bird"))}
+  )}
+);
+const ALL_CATS=GROUPS.flatMap(g=>g.items);
+
+  const med=x=>{
+  const p=x.gif_url||x.gifUrl||x.image;
+  return !p?"":p.startsWith("http")
+    ?p:BASE+p.replace(/^\//,"");
+};
+function getSteps(x){
+  const raw=x.instructions||x.steps
+    ||x.description||x.guide;
+  if(Array.isArray(raw)&&raw.length)return raw;
+  if(typeof raw==="string"&&raw.trim()){
+    return raw.split(/\.\s+|\n+/)
+      .map(s=>s.replace(/\.$/,"").trim())
+      .filter(Boolean);
+  }
+  return new Array(
+    "Brace core and set controlled posture.",
+    "Drive through target muscle with full range.",
+    "Pause at peak, then lower under control."
+  );
+}
+async function init(){
+  try{
+    const r=await fetch(DB);
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    list=await r.json();draw();
+  }catch(e){
+    document.getElementById("grd")
+      .textContent="Error: "+e.message;
+  }
+}
+const matchCat=(c,x)=>c.fn(
+  (x.bodyPart||x.category||"").toLowerCase(),
+  (x.target||"").toLowerCase(),
+  (x.name||"").toLowerCase()
+);
+  function draw(){
+  const s=document.getElementById("q")
+    .value.trim().toLowerCase();
+  const grd=document.getElementById("grd");
+  const sbar=document.getElementById("sbar");
+  if(tab==="hub"&&!curCat&&!s){
+    sbar.classList.remove("on");
+    grd.className="hub";
+    grd.innerHTML=GROUPS.map(g=>`<section>
+      <div class="sec-hd"><h2>${g.title}</h2></div>
+      <div class="cgrid">${g.items.map(c=>`
+        <div class="ccard" data-cat="${c.id}">
+          <div class="cico">${c.ico}</div>
+          <div>
+            <div class="cname">${c.name}</div>
+            <div class="csub">${c.sub}</div>
+            <div class="ccnt">${
+              list.filter(x=>matchCat(c,x)).length
+            } lifts</div>
+          </div>
+        </div>`).join("")}
+      </div></section>`).join("");
+    return;
+  }
+  sbar.classList.toggle("on",
+    Boolean(curCat&&tab==="hub"));
+  const catObj=ALL_CATS.find(c=>c.id===curCat);
+  document.getElementById("ctitle")
+    .textContent=catObj?catObj.name:"Results";
+      shown=list.filter(x=>{
+    const eq=(x.equipment||"").toLowerCase();
+    if(tab==="fav"&&!favs.has(String(x.id)))
+      return false;
+    if(tab==="hub"&&catObj&&!s&&!matchCat(catObj,x))
+      return false;
+    return (curE==="all"||eq.includes(curE))
+      &&x.name.toLowerCase().includes(s);
+  }).slice(0,60);
+  grd.className="feed";
+  grd.innerHTML=shown.length?shown.map((x,i)=>`
+    <div class="card" data-i="${i}">
+      <div class="iw"><img src="${med(x)}"></div>
+      <div class="cb">
+        <div class="ct">${x.name}</div>
+        <div class="tg">${x.target||""}</div>
+        <div class="sub">${x.equipment||"Body"}</div>
+      </div>
+      <button class="fav ${
+        favs.has(String(x.id))?"on":""
+      }" data-f="${i}">★</button>
+    </div>`).join("")
+    :'<div style="padding:40px">No matches</div>';
+}
+function opn(i){
+  const x=shown.at(i);if(!x)return;
+  eid=String(x.id);
+  document.getElementById("mt").textContent=x.name;
+  document.getElementById("ms").textContent=
+    (x.target||"")+" • "+(x.equipment||"");
+  const g=document.getElementById("mg");
+  g.src="";
+  setTimeout(()=>{g.src=med(x)+"?t="+Date.now();},20);
+  document.getElementById("mc").innerHTML=
+    getSteps(x).slice(0,4)
+      .map(t=>`<li>${t}.</li>`).join("");
+  lg();
+  document.getElementById("mod").classList.add("on");
+}
+  const cls=()=>{
+  tm(0);
+  document.getElementById("mod")
+    .classList.remove("on");
+};
+function tm(sec){
+  clearInterval(rt);
+  const d=document.getElementById("td");
+  if(!sec){d.textContent="00:00";return;}
+  let l=sec;
+  d.textContent="00:"+(l<10?"0":"")+l;
+  rt=setInterval(()=>{
+    l--;
+    if(l<=0){
+      clearInterval(rt);d.textContent="GO!";
+      if(navigator.vibrate)
+        navigator.vibrate(250);
+      return;
+    }
+    const m=Math.floor(l/60),s=l%60;
+    d.textContent=
+      `0${m}:${s<10?"0":""}${s}`;
+  },1000);
+}
+const lg=()=>{
+  const a=getArr("fs_"+eid);
+  document.getElementById("hi").textContent=
+    a.length?"Last: "+a.join(" | ")
+      :"No sets yet.";
+};
+  document.getElementById("bbtn").onclick=()=>{
+  curCat=null;draw();
+};
+document.getElementById("gtog").onclick=e=>{
+  document.getElementById("epls")
+    .classList.toggle("open");
+  e.target.classList.toggle("on");
+};
+document.querySelectorAll(".nb").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll(".nb")
+      .forEach(n=>n.classList.remove("on"));
+    b.classList.add("on");
+    tab=b.dataset.tab;
+    if(tab==="hub")curCat=null;
+    draw();
+  };
+});
+document.getElementById("grd").onclick=e=>{
+  const cat=e.target.closest("[data-cat]");
+  if(cat){
+    curCat=cat.dataset.cat;
+    draw();window.scrollTo(0,0);return;
+  }
+  const fb=e.target.closest("[data-f]");
+  if(fb){
+    const id=String(shown.at(fb.dataset.f).id);
+    favs.has(id)?favs.delete(id):favs.add(id);
+    localStorage.setItem("fs_favs",
+      JSON.stringify(Array.from(favs)));
+    draw();return;
+  }
+  const cd=e.target.closest("[data-i]");
+  if(cd)opn(Number(cd.dataset.i));
+};
+document.getElementById("xbtn").onclick=cls;
+document.getElementById("mod").onclick=e=>{
+  if(e.target.id==="mod")cls();
+};
+document.getElementById("trow").onclick=e=>{
+  if(e.target.dataset.s!==undefined)
+    tm(Number(e.target.dataset.s));
+};
+document.getElementById("sbtn").onclick=()=>{
+  const w=parseFloat(
+    document.getElementById("w").value);
+  const r=parseInt(
+    document.getElementById("r").value);
+  if(!w||!r)return;
+  const orm=Math.round(w*(1+r/30));
+  const a=getArr("fs_"+eid);
+  a.unshift(`${w}kg × ${r} (1RM ~${orm}kg)`);
+  localStorage.setItem("fs_"+eid,
+    JSON.stringify(a.slice(0,5)));
+  lg();
+};
+document.getElementById("epls").onclick=e=>{
+  if(!e.target.dataset.e)return;
+  document.querySelectorAll(".epill")
+    .forEach(p=>p.classList.remove("on"));
+  e.target.classList.add("on");
+  curE=e.target.dataset.e;draw();
+};
+document.getElementById("q").oninput=draw;
+init();
+</script>
 </body>
 </html>
