@@ -2,11 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-  content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0e14">
 <title>FormSnap</title>
-<link id="mft" rel="manifest">
 <style>
 :root{--bg:#0b0e14;--card:#141923;--acc:#22c55e;--txt:#f3f4f6;--bdr:#232b3a}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
@@ -21,9 +19,9 @@ input{width:100%;padding:9px;border-radius:10px;border:1px solid var(--bdr);back
 .pill.on,.epill.on{background:var(--acc);color:#052e16;font-weight:700}
 .epill{font-size:.72rem;padding:4px 10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
-.card{background:var(--card);border-radius:14px;border:1px solid var(--bdr);overflow:hidden;position:relative}
+.card{background:var(--card);border-radius:14px;border:1px solid var(--bdr);overflow:hidden;position:relative;cursor:pointer}
 .iw{background:radial-gradient(circle,#fff 62%,#cbd5e1 100%);padding:6px;height:140px;display:flex;align-items:center}
-.iw img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;pointer-events:none}
+.iw img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .fav{position:absolute;top:6px;right:6px;z-index:2;background:rgba(11,14,20,.8);color:#9ca3af;border:0;width:28px;height:28px;border-radius:50%}
 .fav.on{color:#facc15}
 .cb{padding:8px}.ct{font-size:.84rem;font-weight:700;text-transform:capitalize}
@@ -32,7 +30,7 @@ input{width:100%;padding:9px;border-radius:10px;border:1px solid var(--bdr);back
 .mod.on{display:flex}
 .sh{background:var(--card);width:100%;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:16px}
 .st{display:flex;justify-content:space-between;margin-bottom:10px}
-.cls{background:var(--bdr);color:#fff;border:0;width:30px;height:30px;border-radius:50%}
+.cls{background:var(--bdr);color:#fff;border:0;width:32px;height:32px;border-radius:50%}
 .gb{background:radial-gradient(circle,#fff 65%,#cbd5e1 100%);border-radius:14px;text-align:center;margin-bottom:10px;padding:8px;border:1px solid var(--acc)}
 .gb img{width:100%;max-height:220px;object-fit:contain;mix-blend-mode:multiply}
 ul{margin-left:16px;font-size:.84rem;line-height:1.4;color:#d1d5db;margin-bottom:10px}
@@ -70,24 +68,24 @@ ul{margin-left:16px;font-size:.84rem;line-height:1.4;color:#d1d5db;margin-bottom
   </div>
 </header>
 <main class="grid" id="grd"></main>
-<div class="mod" id="mod" onclick="if(event.target===this)cls()">
+<div class="mod" id="mod">
   <div class="sh">
-    <div class="st"><div><h2 id="mt" style="font-size:1rem;text-transform:capitalize"></h2><div id="ms" class="tg"></div></div><button class="cls" onclick="cls()">✕</button></div>
+    <div class="st"><div><h2 id="mt" style="font-size:1rem;text-transform:capitalize"></h2><div id="ms" class="tg"></div></div><button class="cls" id="xbtn">✕</button></div>
     <div class="gb"><img id="mg" src=""></div>
     <ul id="mc"></ul>
     <div class="box">
       <div style="font-size:.78rem;font-weight:700">Rest Timer</div>
-      <div class="row">
-        <button class="tb" onclick="tm(45)">45s</button>
-        <button class="tb" onclick="tm(60)">60s</button>
-        <button class="tb" onclick="tm(90)">90s</button>
-        <button class="tb" onclick="tm(0)">Stop</button>
+      <div class="row" id="trow">
+        <button class="tb" data-s="45">45s</button>
+        <button class="tb" data-s="60">60s</button>
+        <button class="tb" data-s="90">90s</button>
+        <button class="tb" data-s="0">Stop</button>
         <span id="td">00:00</span>
       </div>
     </div>
     <div class="box">
       <div style="font-size:.78rem;font-weight:700">Quick Set Log & Est. 1RM</div>
-      <div class="row"><input type="number" id="w" placeholder="kg"><input type="number" id="r" placeholder="Reps"><button class="btn" onclick="sv()">Log</button></div>
+      <div class="row"><input type="number" id="w" placeholder="kg"><input type="number" id="r" placeholder="Reps"><button class="btn" id="sbtn">Log</button></div>
       <div id="hi"></div>
     </div>
   </div>
@@ -97,9 +95,8 @@ const BASE=atob("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2hhc2FuZXlsZHJtL2V
 const DB=BASE+"data/exercises.json";
 let list=[],shown=[],curM="all",curE="all",eid=null,rt=null;
 let favs=new Set(JSON.parse(localStorage.getItem("fs_favs")||"[]"));
-const med=(x,f)=>{const p=f?(x.gif_url||x.gifUrl||x.image):(x.image||x.gif_url||x.gifUrl);return !p?"":p.startsWith("http")?p:BASE+p.replace(/^\//,"");};
+function med(x,f){const p=f?(x.gif_url||x.gifUrl||x.image):(x.image||x.gif_url||x.gifUrl);return !p?"":p.startsWith("http")?p:BASE+p.replace(/^\//,"");}
 async function init(){try{const r=await fetch(DB);list=await r.json();draw();}catch(e){document.getElementById("cnt").textContent="Load Error";}}
-function tf(e,i){e.stopPropagation();const id=String(shown[i].id);favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem("fs_favs",JSON.stringify([...favs]));draw();}
 function draw(){
   const s=document.getElementById("q").value.toLowerCase();
   shown=list.filter(x=>{
@@ -108,14 +105,14 @@ function draw(){
     return ok&&(curE==="all"||eq.includes(curE))&&x.name.toLowerCase().includes(s);
   }).slice(0,50);
   document.getElementById("cnt").textContent=shown.length+" shown";
-  document.getElementById("grd").innerHTML=shown.map((x,i)=>`<div class="card" onclick="opn(${i})"><button class="fav ${favs.has(String(x.id))?"on":""}" onclick="tf(event,${i})">★</button><div class="iw"><img src="${med(x,0)}" loading="lazy"></div><div class="cb"><div class="ct">${x.name}</div><div class="tg">${x.target||""} • ${x.equipment||""}</div></div></div>`).join("");
+  document.getElementById("grd").innerHTML=shown.map((x,i)=>`<div class="card" data-i="${i}"><button class="fav ${favs.has(String(x.id))?"on":""}" data-f="${i}">★</button><div class="iw"><img src="${med(x,0)}" loading="lazy"></div><div class="cb"><div class="ct">${x.name}</div><div class="tg">${x.target||""} • ${x.equipment||""}</div></div></div>`).join("");
 }
 function opn(i){
   const x=shown[i];if(!x)return;eid=String(x.id);
   document.getElementById("mt").textContent=x.name;
   document.getElementById("ms").textContent=(x.target||"")+" • "+(x.equipment||"");
-  const g=document.getElementById("mg");g.src=med(x,0);setTimeout(()=>{g.src=med(x,1);},60);
-  const inst=Array.isArray(x.instructions)?x.instructions:(x.instructions&&x.instructions.en)||[];
+  document.getElementById("mg").src=med(x,1)||med(x,0);
+  const inst=Array.isArray(x.instructions)?x.instructions:[];
   document.getElementById("mc").innerHTML=inst.slice(0,3).map(t=>`<li>${t}</li>`).join("");
   lg();document.getElementById("mod").classList.add("on");
 }
@@ -125,16 +122,23 @@ function tm(sec){
   let l=sec;d.textContent="00:"+(l<10?"0":"")+l;
   rt=setInterval(()=>{l--;if(l<=0){clearInterval(rt);d.textContent="GO!";if(navigator.vibrate)navigator.vibrate(250);return;}d.textContent=`0${Math.floor(l/60)}:${l%60<10?"0":""}${l%60}`;},1000);
 }
-function sv(){
-  const w=parseFloat(document.getElementById("w").value),r=parseInt(document.getElementById("r").value);if(!w||!r)return;
-  const a=JSON.parse(localStorage.getItem("fs_"+eid)||"[]");
-  a.unshift(`${w}kg × ${r} (1RM ~${Math.round(w*(1+r/30))}kg)`);localStorage.setItem("fs_"+eid,JSON.stringify(a.slice(0,5)));lg();
-}
 function lg(){const a=JSON.parse(localStorage.getItem("fs_"+eid)||"[]");document.getElementById("hi").textContent=a.length?"Last: "+a.join(" | "):"No sets yet.";}
+document.getElementById("grd").onclick=e=>{
+  const fb=e.target.closest("[data-f]");
+  if(fb){const id=String(shown[fb.dataset.f].id);favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem("fs_favs",JSON.stringify([...favs]));draw();return;}
+  const cd=e.target.closest("[data-i]");if(cd)opn(Number(cd.dataset.i));
+};
+document.getElementById("xbtn").onclick=cls;
+document.getElementById("mod").onclick=e=>{if(e.target.id==="mod")cls();};
+document.getElementById("trow").onclick=e=>{if(e.target.dataset.s!==undefined)tm(Number(e.target.dataset.s));};
+document.getElementById("sbtn").onclick=()=>{
+  const w=parseFloat(document.getElementById("w").value),r=parseInt(document.getElementById("r").value);if(!w||!r)return;
+  const orm=Math.round(w*(1+r/30)),a=JSON.parse(localStorage.getItem("fs_"+eid)||"[]");
+  a.unshift(`${w}kg × ${r} (1RM ~${orm}kg)`);localStorage.setItem("fs_"+eid,JSON.stringify(a.slice(0,5)));lg();
+};
 document.getElementById("pls").onclick=e=>{if(!e.target.dataset.m)return;document.querySelectorAll(".pill").forEach(p=>p.classList.remove("on"));e.target.classList.add("on");curM=e.target.dataset.m;draw();};
 document.getElementById("epls").onclick=e=>{if(!e.target.dataset.e)return;document.querySelectorAll(".epill").forEach(p=>p.classList.remove("on"));e.target.classList.add("on");curE=e.target.dataset.e;draw();};
 document.getElementById("q").oninput=draw;init();
 </script>
-  const BASE=atob("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQ="+"LmNvbS9oYXNhbmV5bGRybS9leGVyY2lzZXMt"+"ZGF0YXNldC9tYWluLw==");
-  </body>
+</body>
 </html>
