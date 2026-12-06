@@ -2,44 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0f1115">
+<meta name="viewport"
+  content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e14">
 <title>FormSnap</title>
 <link id="mft" rel="manifest">
 <style>
-:root{--bg:#0f1115;--card:#181c24;--acc:#22c55e;--txt:#f3f4f6;--bdr:#2a303c}
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+:root{--bg:#0b0e14;--card:#141923;--acc:#22c55e;--txt:#f3f4f6;--bdr:#232b3a}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
 body{background:var(--bg);color:var(--txt);padding-bottom:60px}
-header{position:sticky;top:0;background:var(--bg);padding:12px;border-bottom:1px solid var(--bdr);z-index:10}
+header{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px;border-bottom:1px solid var(--bdr)}
 .top{display:flex;justify-content:space-between;margin-bottom:8px;align-items:center}
-h1{font-size:1.1rem}h1 span{color:var(--acc)}
-input{width:100%;padding:9px;border-radius:8px;border:1px solid var(--bdr);background:var(--card);color:#fff}
+h1{font-size:1.15rem}h1 span{color:var(--acc)}
+input{width:100%;padding:9px;border-radius:10px;border:1px solid var(--bdr);background:var(--card);color:#fff}
 .pills{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none}
 .pills::-webkit-scrollbar{display:none}
 .pill,.epill{background:var(--card);color:#9ca3af;border:1px solid var(--bdr);padding:5px 11px;border-radius:16px;font-size:.78rem;white-space:nowrap}
 .pill.on,.epill.on{background:var(--acc);color:#052e16;font-weight:700}
 .epill{font-size:.72rem;padding:4px 10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
-.card{background:var(--card);border:1px solid var(--bdr);border-radius:10px;overflow:hidden;position:relative}
-.card img{width:100%;height:140px;object-fit:contain;background:#fff;display:block}
-.fav{position:absolute;top:6px;right:6px;background:rgba(15,17,21,.75);color:#9ca3af;border:0;width:28px;height:28px;border-radius:50%;font-size:.95rem}
+.card{background:var(--card);border-radius:14px;border:1px solid var(--bdr);overflow:hidden;position:relative}
+.iw{background:radial-gradient(circle,#fff 62%,#cbd5e1 100%);padding:6px;height:140px;display:flex;align-items:center}
+.iw img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;pointer-events:none}
+.fav{position:absolute;top:6px;right:6px;z-index:2;background:rgba(11,14,20,.8);color:#9ca3af;border:0;width:28px;height:28px;border-radius:50%}
 .fav.on{color:#facc15}
 .cb{padding:8px}.ct{font-size:.84rem;font-weight:700;text-transform:capitalize}
-.tg{font-size:.68rem;color:var(--acc);text-transform:uppercase;margin-top:2px}
-.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:flex-end;z-index:20}
+.tg{font-size:.67rem;color:var(--acc);text-transform:uppercase;margin-top:2px}
+.mod{display:none;position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.85);align-items:flex-end}
 .mod.on{display:flex}
-.sh{background:var(--card);width:100%;max-height:92vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:16px}
-.sh-top{display:flex;justify-content:space-between;margin-bottom:10px;gap:8px}
+.sh{background:var(--card);width:100%;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:16px}
+.st{display:flex;justify-content:space-between;margin-bottom:10px}
 .cls{background:var(--bdr);color:#fff;border:0;width:30px;height:30px;border-radius:50%}
-.gbox{background:#fff;border-radius:10px;text-align:center;margin-bottom:10px;padding:6px}
-.gbox img{width:100%;max-height:230px;object-fit:contain}
-ul{margin-left:16px;font-size:.84rem;line-height:1.4;color:#d1d5db;margin-bottom:12px}
-.log,.tmr{background:var(--bg);padding:10px;border-radius:8px;border:1px solid var(--bdr);margin-bottom:8px}
+.gb{background:radial-gradient(circle,#fff 65%,#cbd5e1 100%);border-radius:14px;text-align:center;margin-bottom:10px;padding:8px;border:1px solid var(--acc)}
+.gb img{width:100%;max-height:220px;object-fit:contain;mix-blend-mode:multiply}
+ul{margin-left:16px;font-size:.84rem;line-height:1.4;color:#d1d5db;margin-bottom:10px}
+.box{background:var(--bg);padding:10px;border-radius:10px;border:1px solid var(--bdr);margin-bottom:8px}
 .row{display:flex;gap:6px;margin-top:6px;align-items:center}
-.btn{background:var(--acc);color:#052e16;border:0;padding:8px 14px;border-radius:8px;font-weight:700}
-.tbtn{background:var(--card);color:#fff;border:1px solid var(--bdr);padding:6px 10px;border-radius:6px;font-size:.78rem}
-#tdisp{font-size:1.1rem;font-weight:800;color:var(--acc);margin-left:auto}
-#hist{margin-top:6px;font-size:.76rem;color:#9ca3af}
+.btn{background:var(--acc);color:#052e16;border:0;padding:9px 14px;border-radius:8px;font-weight:800}
+.tb{background:var(--card);color:#fff;border:1px solid var(--bdr);padding:6px 10px;border-radius:6px;font-size:.78rem}
+#td{font-size:1.1rem;font-weight:800;color:var(--acc);margin-left:auto}
+#hi{margin-top:6px;font-size:.76rem;color:#9ca3af}
 </style>
 </head>
 <body>
@@ -49,11 +51,13 @@ ul{margin-left:16px;font-size:.84rem;line-height:1.4;color:#d1d5db;margin-bottom
   <div class="pills" id="pls">
     <button class="pill on" data-m="all">All</button>
     <button class="pill" data-m="fav">★ Saved</button>
+    <button class="pill" data-m="push">Push</button>
+    <button class="pill" data-m="pull">Pull</button>
+    <button class="pill" data-m="upper legs">Legs</button>
     <button class="pill" data-m="chest">Chest</button>
     <button class="pill" data-m="back">Back</button>
     <button class="pill" data-m="shoulders">Shoulders</button>
     <button class="pill" data-m="upper arms">Arms</button>
-    <button class="pill" data-m="upper legs">Legs</button>
     <button class="pill" data-m="waist">Core</button>
   </div>
   <div class="pills" id="epls">
@@ -66,82 +70,67 @@ ul{margin-left:16px;font-size:.84rem;line-height:1.4;color:#d1d5db;margin-bottom
   </div>
 </header>
 <main class="grid" id="grd"></main>
-<div class="mod" id="mod">
+<div class="mod" id="mod" onclick="if(event.target===this)cls()">
   <div class="sh">
-    <div class="sh-top"><div><h2 id="mt" style="font-size:1rem;text-transform:capitalize"></h2><div id="ms" class="tg"></div></div><button class="cls" onclick="cls()">✕</button></div>
-    <div class="gbox"><img id="mg" src=""></div>
+    <div class="st"><div><h2 id="mt" style="font-size:1rem;text-transform:capitalize"></h2><div id="ms" class="tg"></div></div><button class="cls" onclick="cls()">✕</button></div>
+    <div class="gb"><img id="mg" src=""></div>
     <ul id="mc"></ul>
-    <div class="tmr">
+    <div class="box">
       <div style="font-size:.78rem;font-weight:700">Rest Timer</div>
       <div class="row">
-        <button class="tbtn" onclick="stTmr(45)">45s</button>
-        <button class="tbtn" onclick="stTmr(60)">60s</button>
-        <button class="tbtn" onclick="stTmr(90)">90s</button>
-        <button class="tbtn" onclick="stTmr(0)">Stop</button>
-        <span id="tdisp">00:00</span>
+        <button class="tb" onclick="tm(45)">45s</button>
+        <button class="tb" onclick="tm(60)">60s</button>
+        <button class="tb" onclick="tm(90)">90s</button>
+        <button class="tb" onclick="tm(0)">Stop</button>
+        <span id="td">00:00</span>
       </div>
     </div>
-    <div class="log">
-      <div style="font-size:.78rem;font-weight:700">Quick Set Log</div>
+    <div class="box">
+      <div style="font-size:.78rem;font-weight:700">Quick Set Log & Est. 1RM</div>
       <div class="row"><input type="number" id="w" placeholder="kg"><input type="number" id="r" placeholder="Reps"><button class="btn" onclick="sv()">Log</button></div>
-      <div id="hist"></div>
+      <div id="hi"></div>
     </div>
   </div>
 </div>
 <script>
 const BASE=atob("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2hhc2FuZXlsZHJtL2V4ZXJjaXNlcy1kYXRhc2V0L21haW4v");
 const DB=BASE+"data/exercises.json";
-let list=[],curM="all",curE="all",eid=null,rtmr=null;
+let list=[],shown=[],curM="all",curE="all",eid=null,rt=null;
 let favs=new Set(JSON.parse(localStorage.getItem("fs_favs")||"[]"));
-const ico="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://w3.org" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0f1115"/><text x="50" y="64" font-size="44" font-weight="900" font-family="sans-serif" fill="#22c55e" text-anchor="middle">FS</text></svg>');
-document.getElementById("mft").href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify({name:"FormSnap",short_name:"FormSnap",start_url:".",display:"standalone",background_color:"#0f1115",theme_color:"#0f1115",icons:[{src:ico,sizes:"192x192",type:"image/svg+xml"}]}));
-function media(x,full){
-  const p=full?(x.gif_url||x.gifUrl||x.image):(x.image||x.gif_url||x.gifUrl);
-  if(!p)return "";return p.startsWith("http")?p:BASE+p.replace(/^\//,"");
-}
-async function init(){
-  try{const r=await fetch(DB);list=await r.json();draw();}
-  catch(e){document.getElementById("cnt").textContent="Load Error";}
-}
-function togFav(e,id){
-  e.stopPropagation();favs.has(id)?favs.delete(id):favs.add(id);
-  localStorage.setItem("fs_favs",JSON.stringify([...favs]));draw();
-}
+const med=(x,f)=>{const p=f?(x.gif_url||x.gifUrl||x.image):(x.image||x.gif_url||x.gifUrl);return !p?"":p.startsWith("http")?p:BASE+p.replace(/^\//,"");};
+async function init(){try{const r=await fetch(DB);list=await r.json();draw();}catch(e){document.getElementById("cnt").textContent="Load Error";}}
+function tf(e,i){e.stopPropagation();const id=String(shown[i].id);favs.has(id)?favs.delete(id):favs.add(id);localStorage.setItem("fs_favs",JSON.stringify([...favs]));draw();}
 function draw(){
   const s=document.getElementById("q").value.toLowerCase();
-  const f=list.filter(x=>{
-    const m=(x.bodyPart||x.category||"").toLowerCase(),eq=(x.equipment||"").toLowerCase();
-    const mOk=curM==="all"?true:curM==="fav"?favs.has(x.id):m===curM;
-    return mOk&&(curE==="all"||eq.includes(curE))&&x.name.toLowerCase().includes(s);
+  shown=list.filter(x=>{
+    const m=(x.bodyPart||x.category||"").toLowerCase(),t=(x.target||"").toLowerCase(),eq=(x.equipment||"").toLowerCase();
+    const ok=curM==="all"?true:curM==="fav"?favs.has(String(x.id)):curM==="push"?(m==="chest"||m==="shoulders"||t.includes("tricep")):curM==="pull"?(m==="back"||t.includes("bicep")):m===curM;
+    return ok&&(curE==="all"||eq.includes(curE))&&x.name.toLowerCase().includes(s);
   }).slice(0,50);
-  document.getElementById("cnt").textContent=f.length+" shown";
-  document.getElementById("grd").innerHTML=f.map(x=>`<div class="card" onclick='opn(${JSON.stringify(x.id)})'><button class="fav ${favs.has(x.id)?"on":""}" onclick='togFav(event,${JSON.stringify(x.id)})'>★</button><img src="${media(x,false)}" loading="lazy"><div class="cb"><div class="ct">${x.name}</div><div class="tg">${x.target||""} • ${x.equipment||""}</div></div></div>`).join("");
+  document.getElementById("cnt").textContent=shown.length+" shown";
+  document.getElementById("grd").innerHTML=shown.map((x,i)=>`<div class="card" onclick="opn(${i})"><button class="fav ${favs.has(String(x.id))?"on":""}" onclick="tf(event,${i})">★</button><div class="iw"><img src="${med(x,0)}" loading="lazy"></div><div class="cb"><div class="ct">${x.name}</div><div class="tg">${x.target||""} • ${x.equipment||""}</div></div></div>`).join("");
 }
-function opn(id){
-  const x=list.find(i=>i.id===id);if(!x)return;eid=id;
+function opn(i){
+  const x=shown[i];if(!x)return;eid=String(x.id);
   document.getElementById("mt").textContent=x.name;
   document.getElementById("ms").textContent=(x.target||"")+" • "+(x.equipment||"");
-  document.getElementById("mg").src=media(x,true);
+  const g=document.getElementById("mg");g.src=med(x,0);setTimeout(()=>{g.src=med(x,1);},60);
   const inst=Array.isArray(x.instructions)?x.instructions:(x.instructions&&x.instructions.en)||[];
   document.getElementById("mc").innerHTML=inst.slice(0,3).map(t=>`<li>${t}</li>`).join("");
-  lgs();document.getElementById("mod").classList.add("on");
+  lg();document.getElementById("mod").classList.add("on");
 }
-function cls(){stTmr(0);document.getElementById("mod").classList.remove("on");}
-function stTmr(sec){
-  clearInterval(rtmr);const d=document.getElementById("tdisp");
-  if(!sec){d.textContent="00:00";return;}
-  let left=sec;d.textContent="00:"+(left<10?"0":"")+left;
-  rtmr=setInterval(()=>{left--;if(left<=0){clearInterval(rtmr);d.textContent="GO!";if(navigator.vibrate)navigator.vibrate([200,100,200]);return;}const m=Math.floor(left/60),s=left%60;d.textContent=`0${m}:${s<10?"0":""}${s}`;},1000);
+function cls(){tm(0);document.getElementById("mod").classList.remove("on");}
+function tm(sec){
+  clearInterval(rt);const d=document.getElementById("td");if(!sec){d.textContent="00:00";return;}
+  let l=sec;d.textContent="00:"+(l<10?"0":"")+l;
+  rt=setInterval(()=>{l--;if(l<=0){clearInterval(rt);d.textContent="GO!";if(navigator.vibrate)navigator.vibrate(250);return;}d.textContent=`0${Math.floor(l/60)}:${l%60<10?"0":""}${l%60}`;},1000);
 }
 function sv(){
-  const w=document.getElementById("w").value,r=document.getElementById("r").value;if(!w||!r)return;
-  const k="fs_"+eid,a=JSON.parse(localStorage.getItem(k)||"[]");
-  a.unshift(w+"kg × "+r);localStorage.setItem(k,JSON.stringify(a.slice(0,5)));lgs();
-}
-function lgs(){
+  const w=parseFloat(document.getElementById("w").value),r=parseInt(document.getElementById("r").value);if(!w||!r)return;
   const a=JSON.parse(localStorage.getItem("fs_"+eid)||"[]");
-  document.getElementById("hist").textContent=a.length?"Last: "+a.join(" | "):"No sets yet.";
+  a.unshift(`${w}kg × ${r} (1RM ~${Math.round(w*(1+r/30))}kg)`);localStorage.setItem("fs_"+eid,JSON.stringify(a.slice(0,5)));lg();
 }
+function lg(){const a=JSON.parse(localStorage.getItem("fs_"+eid)||"[]");document.getElementById("hi").textContent=a.length?"Last: "+a.join(" | "):"No sets yet.";}
 document.getElementById("pls").onclick=e=>{if(!e.target.dataset.m)return;document.querySelectorAll(".pill").forEach(p=>p.classList.remove("on"));e.target.classList.add("on");curM=e.target.dataset.m;draw();};
 document.getElementById("epls").onclick=e=>{if(!e.target.dataset.e)return;document.querySelectorAll(".epill").forEach(p=>p.classList.remove("on"));e.target.classList.add("on");curE=e.target.dataset.e;draw();};
 document.getElementById("q").oninput=draw;init();
