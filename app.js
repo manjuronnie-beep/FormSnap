@@ -129,3 +129,23 @@ document.querySelectorAll(".nb").forEach(b => b.onclick = () => {
   document.querySelectorAll(".nb").forEach(n => n.classList.remove("on"));
   b.classList.add("on"); tab = b.dataset.tab; if (tab === "hub") curCat = null; draw();
 });
+document.getElementById("grd").onclick = e => {
+  const cat = e.target.closest("[data-cat]"); if (cat) { curCat = cat.dataset.cat; draw(); window.scrollTo(0, 0); return; }
+  const fb = e.target.closest("[data-f]");
+  if (fb) { const id = String(shown.at(fb.dataset.f).id); favs.has(id) ? favs.delete(id) : favs.add(id); localStorage.setItem("fs_favs", JSON.stringify(Array.from(favs))); draw(); return; }
+  const cd = e.target.closest("[data-i]"); if (cd) opn(Number(cd.dataset.i));
+};
+document.getElementById("xbtn").onclick = cls;
+document.getElementById("mod").onclick = e => { if (e.target.id === "mod") cls(); };
+document.getElementById("trow").onclick = e => { if (e.target.dataset.s !== undefined) tm(Number(e.target.dataset.s)); };
+document.getElementById("sbtn").onclick = () => {
+  const w = parseFloat(document.getElementById("w").value), r = parseInt(document.getElementById("r").value); if (!w || !r) return;
+  const orm = Math.round(w * (1 + r / 30)), a = getArr("fs_" + eid);
+  a.unshift(`${w}kg × ${r} (1RM ~${orm}kg)`); localStorage.setItem("fs_" + eid, JSON.stringify(a.slice(0, 5))); lg();
+};
+document.getElementById("epls").onclick = e => {
+  if (!e.target.dataset.e) return; document.querySelectorAll(".epill").forEach(p => p.classList.remove("on"));
+  e.target.classList.add("on"); curE = e.target.dataset.e; draw();
+};
+document.getElementById("q").oninput = draw; init();
+
