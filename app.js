@@ -1,8 +1,19 @@
 const BASE = atob("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2hhc2FuZXlsZHJtL2V4ZXJjaXNlcy1kYXRhc2V0L21haW4v");
 const DB = BASE + "data/exercises.json";
 const getArr = k => JSON.parse(localStorage.getItem(k) || "null") || new Array();
-let list = new Array(), shown = new Array(), curM = "all", curE = "all", tab = "all", eid = null, rt = null;
+let list = new Array(), shown = new Array(), curCat = null, curE = "all", tab = "hub", eid = null, rt = null;
 let favs = new Set(getArr("fs_favs"));
+
+const CATS = [
+  { id: "chest", name: "Chest", ico: "🛡️", fn: (m) => m === "chest" },
+  { id: "back", name: "Back", ico: "🦅", fn: (m) => m === "back" },
+  { id: "shoulders", name: "Shoulders", ico: "🏔️", fn: (m) => m === "shoulders" },
+  { id: "upper arms", name: "Arms", ico: "💪", fn: (m) => m === "upper arms" },
+  { id: "upper legs", name: "Legs", ico: "🦵", fn: (m) => m === "upper legs" || m === "lower legs" },
+  { id: "waist", name: "Core & Abs", ico: "⚡", fn: (m) => m === "waist" },
+  { id: "push", name: "Push Day", ico: "⬆️", fn: (m, t) => m === "chest" || m === "shoulders" || t.includes("tricep") },
+  { id: "pull", name: "Pull Day", ico: "⬇️", fn: (m, t) => m === "back" || t.includes("bicep") }
+];
 
 function med(x) {
   const p = x.gif_url || x.gifUrl || x.image;
@@ -20,20 +31,38 @@ async function init() {
 }
 
 function draw() {
-  const s = document.getElementById("q").value.toLowerCase();
+  const s = document.getElementById("q").value.trim().toLowerCase();
+  const grd = document.getElementById("grd");
+  const sbar = document.getElementById("sbar");
+
+  if (tab === "hub" && !curCat && !s) {
+    sbar.classList.remove("on");
+    grd.className = "cgrid";
+    grd.innerHTML = CATS.map(c => {
+      const cnt = list.filter(x => c.fn((x.bodyPart || "").toLowerCase(), (x.target || "").toLowerCase())).length;
+      return `<div class="ccard" data-cat="${c.id}">
+        <div class="cico">${c.ico}</div>
+        <div><div class="cname">${c.name}</div><div class="ccnt">${cnt} exercises</div></div>
+      </div>`;
+    }).join("");
+    return;
+  }
+
+  sbar.classList.toggle("on", Boolean(curCat && tab === "hub"));
+  const catObj = CATS.find(c => c.id === curCat);
+  document.getElementById("ctitle").textContent = catObj ? catObj.name : "Search Results";
+
   shown = list.filter(x => {
     const m = (x.bodyPart || x.category || "").toLowerCase();
     const t = (x.target || "").toLowerCase();
     const eq = (x.equipment || "").toLowerCase();
     if (tab === "fav" && !favs.has(String(x.id))) return false;
-    const ok = curM === "all" ? true
-      : curM === "push" ? (m === "chest" || m === "shoulders" || t.includes("tricep"))
-      : curM === "pull" ? (m === "back" || t.includes("bicep"))
-      : m === curM;
-    return ok && (curE === "all" || eq.includes(curE)) && x.name.toLowerCase().includes(s);
-  }).slice(0, 50);
+    if (tab === "hub" && catObj && !s && !catObj.fn(m, t)) return false;
+    return (curE === "all" || eq.includes(curE)) && x.name.toLowerCase().includes(s);
+  }).slice(0, 60);
 
-  document.getElementById("grd").innerHTML = shown.length ? shown.map((x, i) => `
+  grd.className = "feed";
+  grd.innerHTML = shown.length ? shown.map((x, i) => `
     <div class="card" data-i="${i}">
       <div class="iw"><img src="${med(x)}" loading="lazy"></div>
       <div class="cb">
@@ -42,7 +71,7 @@ function draw() {
         <div class="sub">${x.equipment || "Bodyweight"}</div>
       </div>
       <button class="fav ${favs.has(String(x.id)) ? "on" : ""}" data-f="${i}">★</button>
-    </div>`).join("") : '<div style="text-align:center;color:#8b95a5;padding:40px">No matching exercises</div>';
+    </div>`).join("") : '<div style="text-align:center;color:#7c889b;padding:40px">No matching exercises</div>';
 }
 
 function opn(i) {
@@ -60,10 +89,7 @@ function opn(i) {
   document.getElementById("mod").classList.add("on");
 }
 
-function cls() {
-  tm(0);
-  document.getElementById("mod").classList.remove("on");
-}
+function cls() { tm(0); document.getElementById("mod").classList.remove("on"); }
 
 function tm(sec) {
   clearInterval(rt);
@@ -73,12 +99,7 @@ function tm(sec) {
   d.textContent = "00:" + (l < 10 ? "0" : "") + l;
   rt = setInterval(() => {
     l--;
-    if (l <= 0) {
-      clearInterval(rt);
-      d.textContent = "GO!";
-      if (navigator.vibrate) navigator.vibrate(250);
-      return;
-    }
+    if (l <= 0) { clearInterval(rt); d.textContent = "GO!"; if (navigator.vibrate) navigator.vibrate(250); return; }
     d.textContent = `0${Math.floor(l / 60)}:${l % 60 < 10 ? "0" : ""}${l % 60}`;
   }, 1000);
 }
@@ -88,19 +109,19 @@ function lg() {
   document.getElementById("hi").textContent = a.length ? "Last: " + a.join(" | ") : "No sets yet.";
 }
 
-document.getElementById("gtog").onclick = e => {
-  document.getElementById("epls").classList.toggle("open");
-  e.target.classList.toggle("on");
-};
-
+document.getElementById("bbtn").onclick = () => { curCat = null; draw(); };
+document.getElementById("gtog").onclick = e => { document.getElementById("epls").classList.toggle("open"); e.target.classList.toggle("on"); };
 document.querySelectorAll(".nb").forEach(b => b.onclick = () => {
   document.querySelectorAll(".nb").forEach(n => n.classList.remove("on"));
   b.classList.add("on");
   tab = b.dataset.tab;
+  if (tab === "hub") curCat = null;
   draw();
 });
 
 document.getElementById("grd").onclick = e => {
+  const cat = e.target.closest("[data-cat]");
+  if (cat) { curCat = cat.dataset.cat; draw(); window.scrollTo(0, 0); return; }
   const fb = e.target.closest("[data-f]");
   if (fb) {
     const id = String(shown.at(fb.dataset.f).id);
@@ -116,26 +137,14 @@ document.getElementById("grd").onclick = e => {
 document.getElementById("xbtn").onclick = cls;
 document.getElementById("mod").onclick = e => { if (e.target.id === "mod") cls(); };
 document.getElementById("trow").onclick = e => { if (e.target.dataset.s !== undefined) tm(Number(e.target.dataset.s)); };
-
 document.getElementById("sbtn").onclick = () => {
-  const w = parseFloat(document.getElementById("w").value);
-  const r = parseInt(document.getElementById("r").value);
+  const w = parseFloat(document.getElementById("w").value), r = parseInt(document.getElementById("r").value);
   if (!w || !r) return;
-  const orm = Math.round(w * (1 + r / 30));
-  const a = getArr("fs_" + eid);
+  const orm = Math.round(w * (1 + r / 30)), a = getArr("fs_" + eid);
   a.unshift(`${w}kg × ${r} (1RM ~${orm}kg)`);
   localStorage.setItem("fs_" + eid, JSON.stringify(a.slice(0, 5)));
   lg();
 };
-
-document.getElementById("pls").onclick = e => {
-  if (!e.target.dataset.m) return;
-  document.querySelectorAll(".pill").forEach(p => p.classList.remove("on"));
-  e.target.classList.add("on");
-  curM = e.target.dataset.m;
-  draw();
-};
-
 document.getElementById("epls").onclick = e => {
   if (!e.target.dataset.e) return;
   document.querySelectorAll(".epill").forEach(p => p.classList.remove("on"));
@@ -143,6 +152,5 @@ document.getElementById("epls").onclick = e => {
   curE = e.target.dataset.e;
   draw();
 };
-
 document.getElementById("q").oninput = draw;
 init();
