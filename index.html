@@ -63,8 +63,9 @@ ul{margin-left:16px;font-size:.85rem;line-height:1.4;color:#d1d5db;margin-bottom
   </div>
 </div>
 <script>
-const DB="https://githubusercontent.com";
-const IMG="https://githubusercontent.com";
+const ROOT="https://githubusercontent.com";
+const DB=ROOT+"dist/exercises.json";
+const IMG=ROOT+"exercises/";
 const MAP={chest:["chest"],back:["lats","middle back","lower back","traps"],shoulders:["shoulders","neck"],arms:["biceps","triceps","forearms"],legs:["quadriceps","hamstrings","calves","glutes"],abs:["abdominals"]};
 let list=[],cur="all",eid=null,tmr=null;
 async function init(){
