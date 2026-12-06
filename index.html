@@ -8,31 +8,34 @@
 :root{--bg:#0f1115;--card:#181c24;--acc:#22c55e;--txt:#f3f4f6;--bdr:#2a303c}
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
 body{background:var(--bg);color:var(--txt);padding-bottom:60px}
-header{position:sticky;top:0;background:var(--bg);padding:12px;border-bottom:1px solid var(--bdr)}
+header{position:sticky;top:0;background:var(--bg);padding:12px;border-bottom:1px solid var(--bdr);z-index:10}
 .top{display:flex;justify-content:space-between;margin-bottom:8px}
 h1{font-size:1.1rem}h1 span{color:var(--acc)}
 input{width:100%;padding:9px;border-radius:8px;border:1px solid var(--bdr);background:var(--card);color:#fff}
-.pills{display:flex;gap:6px;overflow-x:auto;padding-top:8px}
-.pill{background:var(--card);color:#9ca3af;border:1px solid var(--bdr);padding:6px 12px;border-radius:16px;font-size:.8rem;white-space:nowrap}
-.pill.on{background:var(--acc);color:#052e16;font-weight:700}
+.pills{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill,.epill{background:var(--card);color:#9ca3af;border:1px solid var(--bdr);padding:5px 11px;border-radius:16px;font-size:.78rem;white-space:nowrap}
+.pill.on,.epill.on{background:var(--acc);color:#052e16;font-weight:700}
+.epill{font-size:.72rem;padding:4px 10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
 .card{background:var(--card);border:1px solid var(--bdr);border-radius:10px;overflow:hidden}
-.card img{width:100%;height:130px;object-fit:cover;background:#1f242d}
-.cb{padding:8px}.ct{font-size:.85rem;font-weight:700;text-transform:capitalize}
-.tg{font-size:.7rem;color:var(--acc);text-transform:uppercase;margin-top:2px}
-.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:flex-end}
+.card img{width:100%;height:140px;object-fit:contain;background:#fff}
+.cb{padding:8px}.ct{font-size:.84rem;font-weight:700;text-transform:capitalize}
+.tg{font-size:.68rem;color:var(--acc);text-transform:uppercase;margin-top:2px}
+.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:flex-end;z-index:20}
 .mod.on{display:flex}
-.sh{background:var(--card);width:100%;max-height:90vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:16px}
+.sh{background:var(--card);width:100%;max-height:92vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:16px}
 .sh-top{display:flex;justify-content:space-between;margin-bottom:10px}
 .cls{background:var(--bdr);color:#fff;border:0;width:30px;height:30px;border-radius:50%}
-.gbox{background:#000;border-radius:10px;text-align:center;margin-bottom:10px;position:relative}
-.gbox img{width:100%;max-height:240px;object-fit:contain}
-.bdg{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.7);color:var(--acc);font-size:.7rem;padding:3px 6px;border-radius:4px}
-ul{margin-left:16px;font-size:.85rem;line-height:1.4;color:#d1d5db;margin-bottom:12px}
-.log{background:var(--bg);padding:10px;border-radius:8px;border:1px solid var(--bdr)}
-.row{display:flex;gap:6px;margin-top:6px}
-.btn{background:var(--acc);color:#052e16;border:0;padding:0 14px;border-radius:8px;font-weight:700}
-#hist{margin-top:8px;font-size:.78rem;color:#9ca3af}
+.gbox{background:#fff;border-radius:10px;text-align:center;margin-bottom:10px;padding:6px}
+.gbox img{width:100%;max-height:230px;object-fit:contain}
+ul{margin-left:16px;font-size:.84rem;line-height:1.4;color:#d1d5db;margin-bottom:12px}
+.log,.tmr{background:var(--bg);padding:10px;border-radius:8px;border:1px solid var(--bdr);margin-bottom:8px}
+.row{display:flex;gap:6px;margin-top:6px;align-items:center}
+.btn{background:var(--acc);color:#052e16;border:0;padding:8px 14px;border-radius:8px;font-weight:700}
+.tbtn{background:var(--card);color:#fff;border:1px solid var(--bdr);padding:6px 10px;border-radius:6px;font-size:.78rem}
+#tdisp{font-size:1.1rem;font-weight:800;color:var(--acc);margin-left:auto}
+#hist{margin-top:6px;font-size:.76rem;color:#9ca3af}
 </style>
 </head>
 <body>
@@ -44,30 +47,45 @@ ul{margin-left:16px;font-size:.85rem;line-height:1.4;color:#d1d5db;margin-bottom
     <button class="pill" data-m="chest">Chest</button>
     <button class="pill" data-m="back">Back</button>
     <button class="pill" data-m="shoulders">Shoulders</button>
-    <button class="pill" data-m="arms">Arms</button>
-    <button class="pill" data-m="legs">Legs</button>
-    <button class="pill" data-m="abs">Core</button>
+    <button class="pill" data-m="upper arms">Arms</button>
+    <button class="pill" data-m="upper legs">Legs</button>
+    <button class="pill" data-m="waist">Core</button>
+  </div>
+  <div class="pills" id="epls">
+    <button class="epill on" data-e="all">Any Gear</button>
+    <button class="epill" data-e="barbell">Barbell</button>
+    <button class="epill" data-e="dumbbell">Dumbbell</button>
+    <button class="epill" data-e="cable">Cable</button>
+    <button class="epill" data-e="leverage machine">Machine</button>
+    <button class="epill" data-e="body weight">Bodyweight</button>
   </div>
 </header>
 <main class="grid" id="grd"></main>
 <div class="mod" id="mod">
   <div class="sh">
-    <div class="sh-top"><div><h2 id="mt" style="font-size:1rem"></h2><div id="ms" class="tg"></div></div><button class="cls" onclick="cls()">✕</button></div>
-    <div class="gbox"><img id="mg" src=""><span class="bdg" id="bdg">Form</span></div>
+    <div class="sh-top"><div><h2 id="mt" style="font-size:1rem;text-transform:capitalize"></h2><div id="ms" class="tg"></div></div><button class="cls" onclick="cls()">✕</button></div>
+    <div class="gbox"><img id="mg" src=""></div>
     <ul id="mc"></ul>
+    <div class="tmr">
+      <div style="font-size:.78rem;font-weight:700">Rest Timer</div>
+      <div class="row">
+        <button class="tbtn" onclick="stTmr(45)">45s</button>
+        <button class="tbtn" onclick="stTmr(60)">60s</button>
+        <button class="tbtn" onclick="stTmr(90)">90s</button>
+        <button class="tbtn" onclick="stTmr(0)">Stop</button>
+        <span id="tdisp">00:00</span>
+      </div>
+    </div>
     <div class="log">
-      <div style="font-size:.8rem;font-weight:700">Quick Set Log</div>
+      <div style="font-size:.78rem;font-weight:700">Quick Set Log</div>
       <div class="row"><input type="number" id="w" placeholder="kg"><input type="number" id="r" placeholder="Reps"><button class="btn" onclick="sv()">Log</button></div>
       <div id="hist"></div>
     </div>
   </div>
 </div>
 <script>
-const ROOT=atob("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL3l1aG9uYXMvZnJlZS1leGVyY2lzZS1kYi9tYWluLw==");
-const DB=ROOT+"dist/exercises.json";
-const IMG=ROOT+"exercises/";
-const MAP={chest:["chest"],back:["lats","middle back","lower back","traps"],shoulders:["shoulders","neck"],arms:["biceps","triceps","forearms"],legs:["quadriceps","hamstrings","calves","glutes"],abs:["abdominals"]};
-let list=[],cur="all",eid=null,tmr=null;
+const DB=atob("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2hhc2FuZXlsZHJtL2V4ZXJjaXNlcy1kYXRhc2V0L21haW4vZGF0YS9leGVyY2lzZXMuanNvbg==");
+let list=[],curM="all",curE="all",eid=null,rtmr=null;
 async function init(){
   try{const r=await fetch(DB);list=await r.json();draw();}
   catch(e){document.getElementById("cnt").textContent="Load Error";}
@@ -75,22 +93,27 @@ async function init(){
 function draw(){
   const s=document.getElementById("q").value.toLowerCase();
   const f=list.filter(x=>{
-    const m=(x.primaryMuscles&&x.primaryMuscles[0]||"").toLowerCase();
-    return (cur==="all"||(MAP[cur]&&MAP[cur].includes(m)))&&x.name.toLowerCase().includes(s);
+    const m=(x.bodyPart||"").toLowerCase(),eq=(x.equipment||"").toLowerCase();
+    return (curM==="all"||m===curM)&&(curE==="all"||eq.includes(curE))&&x.name.toLowerCase().includes(s);
   }).slice(0,50);
   document.getElementById("cnt").textContent=f.length+" shown";
-  document.getElementById("grd").innerHTML=f.map(x=>`<div class="card" onclick='opn(${JSON.stringify(x.id)})'><img src="${x.images&&x.images[0]?IMG+x.images[0]:""}" loading="lazy"><div class="cb"><div class="ct">${x.name}</div><div class="tg">${x.primaryMuscles[0]||""} • ${x.equipment||"Body"}</div></div></div>`).join("");
+  document.getElementById("grd").innerHTML=f.map(x=>`<div class="card" onclick='opn(${JSON.stringify(x.id)})'><img src="${x.gifUrl||""}" loading="lazy"><div class="cb"><div class="ct">${x.name}</div><div class="tg">${x.target||""} • ${x.equipment||""}</div></div></div>`).join("");
 }
 function opn(id){
-  const x=list.find(i=>i.id===id);if(!x)return;eid=id;clearInterval(tmr);
+  const x=list.find(i=>i.id===id);if(!x)return;eid=id;
   document.getElementById("mt").textContent=x.name;
-  document.getElementById("ms").textContent=(x.primaryMuscles[0]||"")+" • "+(x.equipment||"Body");
-  const im=(x.images||[]).map(p=>IMG+p),g=document.getElementById("mg"),b=document.getElementById("bdg");
-  if(im.length){let i=0;g.src=im[0];b.textContent=im.length>1?"Start":"Form";if(im.length>1)tmr=setInterval(()=>{i=(i+1)%im.length;g.src=im[i];b.textContent=i?"End":"Start";},900);}
+  document.getElementById("ms").textContent=(x.target||"")+" • "+(x.equipment||"");
+  document.getElementById("mg").src=x.gifUrl||"";
   document.getElementById("mc").innerHTML=(x.instructions||[]).slice(0,3).map(t=>`<li>${t}</li>`).join("");
   lgs();document.getElementById("mod").classList.add("on");
 }
-function cls(){clearInterval(tmr);document.getElementById("mod").classList.remove("on");}
+function cls(){stTmr(0);document.getElementById("mod").classList.remove("on");}
+function stTmr(sec){
+  clearInterval(rtmr);const d=document.getElementById("tdisp");
+  if(!sec){d.textContent="00:00";return;}
+  let left=sec;d.textContent="00:"+(left<10?"0":"")+left;
+  rtmr=setInterval(()=>{left--;if(left<=0){clearInterval(rtmr);d.textContent="GO!";if(navigator.vibrate)navigator.vibrate([200,100,200]);return;}const m=Math.floor(left/60),s=left%60;d.textContent=`0${m}:${s<10?"0":""}${s}`;},1000);
+}
 function sv(){
   const w=document.getElementById("w").value,r=document.getElementById("r").value;if(!w||!r)return;
   const k="fs_"+eid,a=JSON.parse(localStorage.getItem(k)||"[]");
@@ -100,7 +123,8 @@ function lgs(){
   const a=JSON.parse(localStorage.getItem("fs_"+eid)||"[]");
   document.getElementById("hist").textContent=a.length?"Last: "+a.join(" | "):"No sets yet.";
 }
-document.getElementById("pls").onclick=e=>{if(!e.target.dataset.m)return;document.querySelectorAll(".pill").forEach(p=>p.classList.remove("on"));e.target.classList.add("on");cur=e.target.dataset.m;draw();};
+document.getElementById("pls").onclick=e=>{if(!e.target.dataset.m)return;document.querySelectorAll(".pill").forEach(p=>p.classList.remove("on"));e.target.classList.add("on");curM=e.target.dataset.m;draw();};
+document.getElementById("epls").onclick=e=>{if(!e.target.dataset.e)return;document.querySelectorAll(".epill").forEach(p=>p.classList.remove("on"));e.target.classList.add("on");curE=e.target.dataset.e;draw();};
 document.getElementById("q").oninput=draw;init();
 </script>
 </body>
