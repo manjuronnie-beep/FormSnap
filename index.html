@@ -1,192 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>IronForm — Gym Exercise & GIF Guide</title>
-  <style>
-    :root {
-      --bg: #0f1115;
-      --card: #181c24;
-      --accent: #22c55e;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --border: #2a303c;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
-    
-    /* Sticky Header & Filters */
-    header { position: sticky; top: 0; z-index: 20; background: rgba(15, 17, 21, 0.95); backdrop-filter: blur(8px); padding: 14px 16px 10px; border-bottom: 1px solid var(--border); }
-    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.5px; }
-    h1 span { color: var(--accent); }
-    #searchInput { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.95rem; outline: none; }
-    
-    .pills { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 4px; scrollbar-width: none; }
-    .pills::-webkit-scrollbar { display: none; }
-    .pill { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 7px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
-    .pill.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
-
-    /* Exercise Cards */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; padding: 14px 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; }
-    .card img { width: 100%; height: 150px; object-fit: cover; background: #fff; }
-    .card-body { padding: 10px; }
-    .card-title { font-size: 0.9rem; font-weight: 700; text-transform: capitalize; margin-bottom: 4px; line-height: 1.25; }
-    .card-tag { font-size: 0.72rem; color: var(--accent); text-transform: uppercase; font-weight: 600; }
-
-    /* Modal Sheet */
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 50; justify-content: center; align-items: flex-end; }
-    .modal.open { display: flex; }
-    .sheet { background: var(--card); width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto; border-radius: 20px 20px 0 0; padding: 18px; border-top: 1px solid var(--border); }
-    .sheet-header { display: flex; justify-content: space-between; align-items: start; gap: 10px; margin-bottom: 12px; }
-    .close-btn { background: #2a303c; border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
-    .gif-box { width: 100%; border-radius: 12px; background: #fff; overflow: hidden; margin-bottom: 14px; text-align: center; }
-    .gif-box img { width: 100%; max-height: 280px; object-fit: contain; }
-    .cues { margin-left: 18px; color: #d1d5db; font-size: 0.9rem; line-height: 1.45; margin-bottom: 16px; }
-    .cues li { margin-bottom: 6px; }
-
-    /* Set Logger */
-    .logger { background: var(--bg); padding: 12px; border-radius: 12px; border: 1px solid var(--border); }
-    .log-row { display: flex; gap: 8px; margin-top: 8px; }
-    .log-row input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 1rem; text-align: center; }
-    .btn-log { background: var(--accent); color: #052e16; border: none; padding: 0 16px; border-radius: 8px; font-weight: 800; cursor: pointer; }
-    .log-history { margin-top: 10px; font-size: 0.82rem; color: var(--muted); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FormSnap</title>
+<style>
+:root{--bg:#0f1115;--card:#181c24;--acc:#22c55e;--txt:#f3f4f6;--bdr:#2a303c}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:var(--bg);color:var(--txt);padding-bottom:60px}
+header{position:sticky;top:0;background:var(--bg);padding:12px;border-bottom:1px solid var(--bdr)}
+.top{display:flex;justify-content:space-between;margin-bottom:8px}
+h1{font-size:1.1rem}h1 span{color:var(--acc)}
+input{width:100%;padding:9px;border-radius:8px;border:1px solid var(--bdr);background:var(--card);color:#fff}
+.pills{display:flex;gap:6px;overflow-x:auto;padding-top:8px}
+.pill{background:var(--card);color:#9ca3af;border:1px solid var(--bdr);padding:6px 12px;border-radius:16px;font-size:.8rem;white-space:nowrap}
+.pill.on{background:var(--acc);color:#052e16;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:10px;overflow:hidden}
+.card img{width:100%;height:130px;object-fit:cover;background:#1f242d}
+.cb{padding:8px}.ct{font-size:.85rem;font-weight:700;text-transform:capitalize}
+.tg{font-size:.7rem;color:var(--acc);text-transform:uppercase;margin-top:2px}
+.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:flex-end}
+.mod.on{display:flex}
+.sh{background:var(--card);width:100%;max-height:90vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:16px}
+.sh-top{display:flex;justify-content:space-between;margin-bottom:10px}
+.cls{background:var(--bdr);color:#fff;border:0;width:30px;height:30px;border-radius:50%}
+.gbox{background:#000;border-radius:10px;text-align:center;margin-bottom:10px;position:relative}
+.gbox img{width:100%;max-height:240px;object-fit:contain}
+.bdg{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.7);color:var(--acc);font-size:.7rem;padding:3px 6px;border-radius:4px}
+ul{margin-left:16px;font-size:.85rem;line-height:1.4;color:#d1d5db;margin-bottom:12px}
+.log{background:var(--bg);padding:10px;border-radius:8px;border:1px solid var(--bdr)}
+.row{display:flex;gap:6px;margin-top:6px}
+.btn{background:var(--acc);color:#052e16;border:0;padding:0 14px;border-radius:8px;font-weight:700}
+#hist{margin-top:8px;font-size:.78rem;color:#9ca3af}
+</style>
 </head>
 <body>
-
 <header>
-  <div class="top-row">
-    <h1>IRON<span>FORM</span></h1>
-    <span id="countBadge" style="font-size:0.8rem;color:var(--muted);">Loading...</span>
-  </div>
-  <input type="text" id="searchInput" placeholder="Search exercise (e.g., Bench Press, Curl)..." />
-  <div class="pills" id="musclePills">
-    <button class="pill active" data-muscle="all">All</button>
-    <button class="pill" data-muscle="chest">Chest</button>
-    <button class="pill" data-muscle="back">Back</button>
-    <button class="pill" data-muscle="shoulders">Shoulders</button>
-    <button class="pill" data-muscle="upper arms">Arms</button>
-    <button class="pill" data-muscle="upper legs">Legs</button>
-    <button class="pill" data-muscle="waist">Core</button>
+  <div class="top"><h1>FORM<span>SNAP</span></h1><span id="cnt" style="font-size:.8rem;color:#9ca3af">Loading...</span></div>
+  <input id="q" placeholder="Search exercise...">
+  <div class="pills" id="pls">
+    <button class="pill on" data-m="all">All</button>
+    <button class="pill" data-m="chest">Chest</button>
+    <button class="pill" data-m="back">Back</button>
+    <button class="pill" data-m="shoulders">Shoulders</button>
+    <button class="pill" data-m="arms">Arms</button>
+    <button class="pill" data-m="legs">Legs</button>
+    <button class="pill" data-m="abs">Core</button>
   </div>
 </header>
-
-<main class="grid" id="exerciseGrid"></main>
-
-<!-- Exercise GIF & Set Logger Modal -->
-<div class="modal" id="exerciseModal">
-  <div class="sheet">
-    <div class="sheet-header">
-      <div>
-        <h2 id="modalTitle" style="font-size:1.15rem;text-transform:capitalize;">Exercise</h2>
-        <span id="modalSub" class="card-tag">Target • Equipment</span>
-      </div>
-      <button class="close-btn" onclick="closeModal()">✕</button>
-    </div>
-    <div class="gif-box"><img id="modalGif" src="" alt="Exercise Form GIF" /></div>
-    <ul class="cues" id="modalCues"></ul>
-
-    <div class="logger">
-      <div style="font-size:0.85rem;font-weight:700;">Quick Set Log (Saved on Phone)</div>
-      <div class="log-row">
-        <input type="number" id="weightInput" placeholder="kg" />
-        <input type="number" id="repsInput" placeholder="Reps" />
-        <button class="btn-log" onclick="saveSet()">Log</button>
-      </div>
-      <div class="log-history" id="logHistory"></div>
+<main class="grid" id="grd"></main>
+<div class="mod" id="mod">
+  <div class="sh">
+    <div class="sh-top"><div><h2 id="mt" style="font-size:1rem"></h2><div id="ms" class="tg"></div></div><button class="cls" onclick="cls()">✕</button></div>
+    <div class="gbox"><img id="mg" src=""><span class="bdg" id="bdg">Form</span></div>
+    <ul id="mc"></ul>
+    <div class="log">
+      <div style="font-size:.8rem;font-weight:700">Quick Set Log</div>
+      <div class="row"><input type="number" id="w" placeholder="kg"><input type="number" id="r" placeholder="Reps"><button class="btn" onclick="sv()">Log</button></div>
+      <div id="hist"></div>
     </div>
   </div>
 </div>
-
 <script>
-  const DATA_URL = "https://githubusercontent.com";
-  let allExercises = [];
-  let activeMuscle = "all";
-  let currentExId = null;
-
-  async function init() {
-    try {
-      const res = await fetch(DATA_URL);
-      allExercises = await res.json();
-      renderList();
-    } catch (e) {
-      document.getElementById("countBadge").textContent = "Offline / Load Error";
-    }
-  }
-
-  function renderList() {
-    const query = document.getElementById("searchInput").value.toLowerCase();
-    const filtered = allExercises.filter(ex => {
-      const matchesMuscle = activeMuscle === "all" || (ex.bodyPart && ex.bodyPart.toLowerCase() === activeMuscle);
-      const matchesName = ex.name.toLowerCase().includes(query);
-      return matchesMuscle && matchesName;
-    }).slice(0, 60); // Render top 60 for snappy mobile scrolling
-
-    document.getElementById("countBadge").textContent = `${filtered.length} shown`;
-    const grid = document.getElementById("exerciseGrid");
-    grid.innerHTML = filtered.map(ex => `
-      <div class="card" onclick='openModal(${JSON.stringify(ex.id)})'>
-        <img src="${ex.gifUrl}" loading="lazy" alt="${ex.name}" />
-        <div class="card-body">
-          <div class="card-title">${ex.name}</div>
-          <div class="card-tag">${ex.target} • ${ex.equipment}</div>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  function openModal(id) {
-    const ex = allExercises.find(item => item.id === id);
-    if (!ex) return;
-    currentExId = id;
-    document.getElementById("modalTitle").textContent = ex.name;
-    document.getElementById("modalSub").textContent = `${ex.target} • ${ex.equipment}`;
-    document.getElementById("modalGif").src = ex.gifUrl;
-    
-    const steps = (ex.instructions || []).slice(0, 3);
-    document.getElementById("modalCues").innerHTML = steps.length
-      ? steps.map(s => `<li>${s}</li>`).join("")
-      : "<li>Control the eccentric (lowering) phase and brace your core.</li>";
-
-    renderLogs();
-    document.getElementById("exerciseModal").classList.add("open");
-  }
-
-  function closeModal() {
-    document.getElementById("exerciseModal").classList.remove("open");
-  }
-
-  function saveSet() {
-    const w = document.getElementById("weightInput").value;
-    const r = document.getElementById("repsInput").value;
-    if (!w || !r || !currentExId) return;
-    const key = `ironform_${currentExId}`;
-    const logs = JSON.parse(localStorage.getItem(key) || "[]");
-    logs.unshift(`${w} kg × ${r} reps (${new Date().toLocaleDateString()})`);
-    localStorage.setItem(key, JSON.stringify(logs.slice(0, 5)));
-    renderLogs();
-  }
-
-  function renderLogs() {
-    const logs = JSON.parse(localStorage.getItem(`ironform_${currentExId}`) || "[]");
-    document.getElementById("logHistory").innerHTML = logs.length
-      ? "Last sets: " + logs.join(" | ")
-      : "No sets logged yet.";
-  }
-
-  document.getElementById("musclePills").addEventListener("click", (e) => {
-    if (!e.target.classList.contains("pill")) return;
-    document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
-    e.target.classList.add("active");
-    activeMuscle = e.target.dataset.muscle;
-    renderList();
-  });
-
-  document.getElementById("searchInput").addEventListener("input", renderList);
-  init();
+const DB="https://githubusercontent.com";
+const IMG="https://githubusercontent.com";
+const MAP={chest:["chest"],back:["lats","middle back","lower back","traps"],shoulders:["shoulders","neck"],arms:["biceps","triceps","forearms"],legs:["quadriceps","hamstrings","calves","glutes"],abs:["abdominals"]};
+let list=[],cur="all",eid=null,tmr=null;
+async function init(){
+  try{const r=await fetch(DB);list=await r.json();draw();}
+  catch(e){document.getElementById("cnt").textContent="Load Error";}
+}
+function draw(){
+  const s=document.getElementById("q").value.toLowerCase();
+  const f=list.filter(x=>{
+    const m=(x.primaryMuscles&&x.primaryMuscles[0]||"").toLowerCase();
+    return (cur==="all"||(MAP[cur]&&MAP[cur].includes(m)))&&x.name.toLowerCase().includes(s);
+  }).slice(0,50);
+  document.getElementById("cnt").textContent=f.length+" shown";
+  document.getElementById("grd").innerHTML=f.map(x=>`<div class="card" onclick='opn(${JSON.stringify(x.id)})'><img src="${x.images&&x.images[0]?IMG+x.images[0]:""}" loading="lazy"><div class="cb"><div class="ct">${x.name}</div><div class="tg">${x.primaryMuscles[0]||""} • ${x.equipment||"Body"}</div></div></div>`).join("");
+}
+function opn(id){
+  const x=list.find(i=>i.id===id);if(!x)return;eid=id;clearInterval(tmr);
+  document.getElementById("mt").textContent=x.name;
+  document.getElementById("ms").textContent=(x.primaryMuscles[0]||"")+" • "+(x.equipment||"Body");
+  const im=(x.images||[]).map(p=>IMG+p),g=document.getElementById("mg"),b=document.getElementById("bdg");
+  if(im.length){let i=0;g.src=im[0];b.textContent=im.length>1?"Start":"Form";if(im.length>1)tmr=setInterval(()=>{i=(i+1)%im.length;g.src=im[i];b.textContent=i?"End":"Start";},900);}
+  document.getElementById("mc").innerHTML=(x.instructions||[]).slice(0,3).map(t=>`<li>${t}</li>`).join("");
+  lgs();document.getElementById("mod").classList.add("on");
+}
+function cls(){clearInterval(tmr);document.getElementById("mod").classList.remove("on");}
+function sv(){
+  const w=document.getElementById("w").value,r=document.getElementById("r").value;if(!w||!r)return;
+  const k="fs_"+eid,a=JSON.parse(localStorage.getItem(k)||"[]");
+  a.unshift(w+"kg × "+r);localStorage.setItem(k,JSON.stringify(a.slice(0,5)));lgs();
+}
+function lgs(){
+  const a=JSON.parse(localStorage.getItem("fs_"+eid)||"[]");
+  document.getElementById("hist").textContent=a.length?"Last: "+a.join(" | "):"No sets yet.";
+}
+document.getElementById("pls").onclick=e=>{if(!e.target.dataset.m)return;document.querySelectorAll(".pill").forEach(p=>p.classList.remove("on"));e.target.classList.add("on");cur=e.target.dataset.m;draw();};
+document.getElementById("q").oninput=draw;init();
 </script>
 </body>
 </html>
