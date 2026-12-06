@@ -30,13 +30,19 @@ input:focus{border-color:var(--acc);background:rgba(16,185,129,.06)}
 .epill{background:rgba(255,255,255,.03);color:var(--mut);border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-size:.76rem;font-weight:600;white-space:nowrap}
 .epill.on{background:linear-gradient(135deg,#10b981,#059669);color:#031b11;font-weight:800;border-color:transparent}
 
-/* Category Cards Grid */
-.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
-.ccard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;position:relative;overflow:hidden;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .16s}
+/* Sectioned Anatomy Hub */
+.hub{padding:14px 16px;display:flex;flex-direction:column;gap:20px}
+.sec-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sec-hd h2{font-size:.78rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#34d399}
+.sec-hd::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(52,211,153,.3),transparent)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;min-height:138px;position:relative;overflow:hidden;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .16s}
 .ccard:active{transform:scale(.96);border-color:rgba(16,185,129,.45)}
-.cico{width:42px;height:42px;border-radius:13px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);display:grid;place-items:center;font-size:1.25rem;margin-bottom:14px}
-.cname{font-size:1.02rem;font-weight:800;letter-spacing:-.2px}
-.ccnt{font-size:.74rem;color:var(--mut);margin-top:3px;font-weight:600}
+.cico{width:42px;height:42px;border-radius:13px;background:radial-gradient(circle at 30% 30%,rgba(16,185,129,.22),rgba(16,185,129,.05));border:1px solid rgba(52,211,153,.28);display:grid;place-items:center;margin-bottom:12px;box-shadow:0 0 16px rgba(16,185,129,.12)}
+.cico svg{width:24px;height:24px;stroke:#34d399;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cname{font-size:.96rem;font-weight:800;letter-spacing:-.2px;line-height:1.2}
+.csub{font-size:.68rem;color:var(--mut);margin-top:3px;line-height:1.25}
+.ccnt{font-size:.68rem;color:#34d399;margin-top:6px;font-weight:700}
 
 /* Exercise List Cards */
 .feed{display:flex;flex-direction:column;gap:12px;padding:16px}
@@ -95,6 +101,6 @@ ul{margin-left:18px;font-size:.85rem;line-height:1.55;color:#cbd5e1;margin-botto
     <div class="box"><div style="font-size:.78rem;font-weight:700;color:#94a3b8">SET LOG & EST. 1RM</div><div class="row"><input type="number" id="w" placeholder="kg"><input type="number" id="r" placeholder="Reps"><button class="btn" id="sbtn">Log</button></div><div id="hi"></div></div>
   </div>
 </div>
-<script src="app.js?v=3"></script>
-  </body>
+<script src="app.js?v=5"></script>
+</body>
 </html>
