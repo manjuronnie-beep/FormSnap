@@ -9,47 +9,59 @@
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 :root{
-  --bg:#07090e;--surface:rgba(20,25,36,.72);--card:linear-gradient(145deg,#131824,#0d111a);
-  --acc:#10b981;--acc-glow:rgba(16,185,129,.22);--txt:#f8fafc;--mut:#7c889b;--line:rgba(255,255,255,.07)
+  --bg:#07090e;--card:linear-gradient(145deg,#131824,#0d111a);
+  --acc:#10b981;--glow:rgba(16,185,129,.22);--txt:#f8fafc;--mut:#7c889b;--line:rgba(255,255,255,.07)
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:radial-gradient(circle at 50% -10%,#13222b 0%,#07090e 55%);color:var(--txt);padding-bottom:92px;min-height:100vh}
-header{position:sticky;top:0;z-index:10;background:rgba(7,9,14,.82);backdrop-filter:blur(16px);padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:10;background:rgba(7,9,14,.85);backdrop-filter:blur(16px);padding:14px 16px;border-bottom:1px solid var(--line)}
 .top{display:flex;gap:10px;align-items:center}
 h1{font-size:1.15rem;font-weight:800;letter-spacing:-.3px;white-space:nowrap}
 h1 span{background:linear-gradient(135deg,#34d399,#059669);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-input{width:100%;padding:9px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font-size:.85rem;outline:none;transition:.2s}
+input{width:100%;padding:9px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font-size:.85rem;outline:none}
 input:focus{border-color:var(--acc);background:rgba(16,185,129,.06)}
-.gbtn{background:rgba(255,255,255,.05);color:var(--mut);border:1px solid var(--line);padding:9px 12px;border-radius:14px;font-size:.78rem;font-weight:600;white-space:nowrap;transition:.2s}
-.gbtn.on{border-color:var(--acc);color:var(--acc);background:var(--acc-glow)}
-.pills{display:flex;gap:8px;overflow-x:auto;padding-top:11px;scrollbar-width:none}
-.pills::-webkit-scrollbar{display:none}
-.pill,.epill{background:rgba(255,255,255,.03);color:var(--mut);border:1px solid var(--line);padding:7px 15px;border-radius:99px;font-size:.78rem;font-weight:600;white-space:nowrap;transition:.2s}
-.pill.on,.epill.on{background:linear-gradient(135deg,#10b981,#059669);color:#031b11;font-weight:800;border-color:transparent;box-shadow:0 4px 14px var(--acc-glow)}
-#epls{display:none;padding-top:8px}#epls.open{display:flex}
+.gbtn{background:rgba(255,255,255,.05);color:var(--mut);border:1px solid var(--line);padding:9px 12px;border-radius:14px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.gbtn.on{border-color:var(--acc);color:var(--acc);background:var(--glow)}
+.subbar{display:none;align-items:center;justify-content:space-between;padding-top:12px}
+.subbar.on{display:flex}
+.back{background:rgba(16,185,129,.14);color:#34d399;border:1px solid rgba(16,185,129,.3);padding:6px 13px;border-radius:99px;font-size:.78rem;font-weight:700}
+.pills{display:none;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
+.pills.open{display:flex}.pills::-webkit-scrollbar{display:none}
+.epill{background:rgba(255,255,255,.03);color:var(--mut);border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-size:.76rem;font-weight:600;white-space:nowrap}
+.epill.on{background:linear-gradient(135deg,#10b981,#059669);color:#031b11;font-weight:800;border-color:transparent}
+
+/* Category Cards Grid */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;position:relative;overflow:hidden;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .16s}
+.ccard:active{transform:scale(.96);border-color:rgba(16,185,129,.45)}
+.cico{width:42px;height:42px;border-radius:13px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);display:grid;place-items:center;font-size:1.25rem;margin-bottom:14px}
+.cname{font-size:1.02rem;font-weight:800;letter-spacing:-.2px}
+.ccnt{font-size:.74rem;color:var(--mut);margin-top:3px;font-weight:600}
+
+/* Exercise List Cards */
 .feed{display:flex;flex-direction:column;gap:12px;padding:16px}
-.card{background:var(--card);border-radius:22px;border:1px solid var(--line);display:flex;align-items:center;padding:10px 14px 10px 10px;gap:14px;position:relative;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .16s ease,border-color .2s}
+.card{background:var(--card);border-radius:22px;border:1px solid var(--line);display:flex;align-items:center;padding:10px 14px 10px 10px;gap:14px;position:relative;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .16s}
 .card:active{transform:scale(.975);border-color:rgba(16,185,129,.4)}
-.iw{background:radial-gradient(circle,#171e2c 0%,#0a0d14 100%);border-radius:16px;width:94px;height:94px;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:5px;border:1px solid rgba(255,255,255,.04)}
+.iw{background:radial-gradient(circle,#171e2c 0%,#0a0d14 100%);border-radius:16px;width:90px;height:90px;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:5px}
 .iw img,.gb img{width:100%;height:100%;object-fit:contain;filter:invert(.92) hue-rotate(155deg) saturate(1.85) contrast(1.12);mix-blend-mode:lighten}
 .cb{flex:1;min-width:0;padding-right:28px}
-.ct{font-size:.95rem;font-weight:700;text-transform:capitalize;line-height:1.3;margin-bottom:6px;letter-spacing:-.2px}
+.ct{font-size:.94rem;font-weight:700;text-transform:capitalize;line-height:1.3;margin-bottom:6px}
 .tg{display:inline-block;font-size:.66rem;color:#34d399;background:rgba(16,185,129,.12);padding:3px 8px;border-radius:6px;text-transform:uppercase;font-weight:700;letter-spacing:.5px}
 .sub{font-size:.74rem;color:var(--mut);text-transform:capitalize;margin-top:5px}
 .fav{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.04);color:var(--mut);border:1px solid var(--line);width:30px;height:30px;border-radius:50%;font-size:.95rem;display:grid;place-items:center}
 .fav.on{color:#fbbf24;border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.1)}
+
 nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:min(300px,84%);background:rgba(17,22,33,.86);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);border-radius:99px;display:flex;justify-content:space-around;padding:7px;z-index:15;box-shadow:0 12px 32px rgba(0,0,0,.6)}
-.nb{background:none;border:0;color:var(--mut);font-size:.76rem;font-weight:700;flex:1;padding:8px 0;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:6px;transition:.2s}
+.nb{background:none;border:0;color:var(--mut);font-size:.76rem;font-weight:700;flex:1;padding:8px 0;border-radius:99px;transition:.2s}
 .nb.on{background:rgba(16,185,129,.16);color:#34d399}
 .mod{display:none;position:fixed;inset:0;z-index:30;background:rgba(3,5,8,.85);backdrop-filter:blur(6px);align-items:flex-end}
 .mod.on{display:flex}
-.sh{background:linear-gradient(180deg,#151b28 0%,#0b0e16 100%);width:100%;max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:14px 18px 24px;border-top:1px solid rgba(255,255,255,.12);box-shadow:0 -10px 40px rgba(0,0,0,.7)}
+.sh{background:linear-gradient(180deg,#151b28 0%,#0b0e16 100%);width:100%;max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:14px 18px 24px;border-top:1px solid rgba(255,255,255,.12)}
 .grip{width:38px;height:4px;background:rgba(255,255,255,.18);border-radius:99px;margin:0 auto 14px}
 .st{display:flex;justify-content:space-between;align-items:start;margin-bottom:14px}
 .cls{background:rgba(255,255,255,.08);color:#fff;border:0;width:32px;height:32px;border-radius:50%;font-size:.9rem}
-.gb{background:radial-gradient(circle,#1b2638 0%,#090c12 100%);border-radius:20px;text-align:center;margin-bottom:14px;padding:12px;height:230px;border:1px solid rgba(52,211,153,.3);box-shadow:inset 0 0 30px rgba(0,0,0,.6)}
+.gb{background:radial-gradient(circle,#1b2638 0%,#090c12 100%);border-radius:20px;text-align:center;margin-bottom:14px;padding:12px;height:230px;border:1px solid rgba(52,211,153,.3)}
 ul{margin-left:18px;font-size:.85rem;line-height:1.55;color:#cbd5e1;margin-bottom:16px}
-ul li{margin-bottom:6px}
 .box{background:rgba(255,255,255,.03);padding:13px;border-radius:16px;border:1px solid var(--line);margin-bottom:10px}
 .row{display:flex;gap:8px;margin-top:8px;align-items:center}
 .btn{background:linear-gradient(135deg,#10b981,#059669);color:#031b11;border:0;padding:10px 18px;border-radius:12px;font-weight:800}
@@ -60,18 +72,8 @@ ul li{margin-bottom:6px}
 </head>
 <body>
 <header>
-  <div class="top"><h1>FORM<span>SNAP</span></h1><input id="q" placeholder="Search 1,300+ lifts..."><button class="gbtn" id="gtog">Gear ▾</button></div>
-  <div class="pills" id="pls">
-    <button class="pill on" data-m="all">All</button>
-    <button class="pill" data-m="push">Push</button>
-    <button class="pill" data-m="pull">Pull</button>
-    <button class="pill" data-m="upper legs">Legs</button>
-    <button class="pill" data-m="chest">Chest</button>
-    <button class="pill" data-m="back">Back</button>
-    <button class="pill" data-m="shoulders">Shoulders</button>
-    <button class="pill" data-m="upper arms">Arms</button>
-    <button class="pill" data-m="waist">Core</button>
-  </div>
+  <div class="top"><h1>FORM<span>SNAP</span></h1><input id="q" placeholder="Search all lifts..."><button class="gbtn" id="gtog">Gear ▾</button></div>
+  <div class="subbar" id="sbar"><button class="back" id="bbtn">← Muscles</button><span id="ctitle" style="font-size:.85rem;font-weight:800;color:#34d399"></span></div>
   <div class="pills" id="epls">
     <button class="epill on" data-e="all">All Gear</button>
     <button class="epill" data-e="barbell">Barbell</button>
@@ -81,8 +83,8 @@ ul li{margin-bottom:6px}
     <button class="epill" data-e="body weight">Bodyweight</button>
   </div>
 </header>
-<main class="feed" id="grd"><div style="text-align:center;color:#7c889b;padding:40px">Loading exercises...</div></main>
-<nav><button class="nb on" data-tab="all">Explore</button><button class="nb" data-tab="fav">★ Saved</button></nav>
+<main id="grd"><div style="text-align:center;color:#7c889b;padding:40px">Loading exercises...</div></main>
+<nav><button class="nb on" data-tab="hub">Muscles</button><button class="nb" data-tab="fav">★ Saved</button></nav>
 <div class="mod" id="mod">
   <div class="sh">
     <div class="grip"></div>
