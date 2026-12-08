@@ -1,9 +1,7 @@
-new MutationObserver(() => {
-  const mod = document.getElementById("mod");
-  const mc = document.getElementById("mc");
-  if (!mod.classList.contains("on")) return;
+document.getElementById("grd").addEventListener("click", () => {
   setTimeout(() => {
-    if (mc.children.length > 0) return;
+    const mc = document.getElementById("mc");
+    if (!mc || mc.children.length > 0) return;
     const name = document.getElementById("mt").textContent || "this lift";
     const sub = document.getElementById("ms").textContent || "";
     const parts = sub.split("•").map(s => s.trim());
@@ -15,5 +13,5 @@ new MutationObserver(() => {
       `Pause briefly at peak tension without snapping or locking joints.`,
       `Lower slowly (2–3 sec) under full control before the next rep.`
     ].map(t => `<li>${t}</li>`).join("");
-  }, 40);
-}).observe(document.getElementById("mod"), { attributes: true });
+  }, 50);
+});
