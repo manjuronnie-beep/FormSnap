@@ -1,13 +1,19 @@
-const mc = document.getElementById("mc");
 new MutationObserver(() => {
-  if (mc.children.length > 0) return;
-  const name = document.getElementById("mt").textContent || "this exercise";
-  const sub = document.getElementById("ms").textContent || "";
-  const [target = "target muscle", gear = "controlled form"] = sub.split("•").map(s => s.trim());
-  mc.innerHTML = [
-    `Set up with ${gear.toLowerCase()}, brace your core, and keep your spine neutral.`,
-    `Initiate ${name} by contracting your ${target.toLowerCase()} through a full range of motion.`,
-    `Pause briefly at peak tension without locking out your joints.`,
-    `Lower the weight slowly (2–3 seconds) under full control before starting the next rep.`
-  ].map(t => `<li>${t}</li>`).join("");
-}).observe(mc, { childList: true });
+  const mod = document.getElementById("mod");
+  const mc = document.getElementById("mc");
+  if (!mod.classList.contains("on")) return;
+  setTimeout(() => {
+    if (mc.children.length > 0) return;
+    const name = document.getElementById("mt").textContent || "this lift";
+    const sub = document.getElementById("ms").textContent || "";
+    const parts = sub.split("•").map(s => s.trim());
+    const target = (parts[0] || "target muscle").toLowerCase();
+    const gear = (parts[1] || "controlled form").toLowerCase();
+    mc.innerHTML = [
+      `Set up with ${gear}, brace your core, and keep a neutral spine.`,
+      `Perform ${name} by driving through your ${target} with full range.`,
+      `Pause briefly at peak tension without snapping or locking joints.`,
+      `Lower slowly (2–3 sec) under full control before the next rep.`
+    ].map(t => `<li>${t}</li>`).join("");
+  }, 40);
+}).observe(document.getElementById("mod"), { attributes: true });
